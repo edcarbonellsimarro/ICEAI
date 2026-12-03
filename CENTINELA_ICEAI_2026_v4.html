@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CENTINELA+ Physical IA en el aula · ICEAI 2026</title>
+<style>
+:root{
+  --teal:#008080; --teal-d:#006666; --teal-l:#e6f3f3; --teal-ll:#f3f9f9;
+  --azul:#71CBF4; --naranja:#F5A604; --amarillo:#FFC000; --verde:#8AB833; --azul2:#0989B1; --marron:#996600;
+  --tinta:#1e2a2e; --gris:#5d6b70; --linea:#d7e3e3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#10191b;font-family:Calibri,Carlito,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--tinta)}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .45s ease;overflow:hidden}
+.slide.active{opacity:1;pointer-events:auto}
+
+/* ---------- Plantilla ICEAI: diapositiva de contenido ---------- */
+.std{padding:96px 72px 60px 96px}
+.std::before{content:"";position:absolute;left:0;top:0;bottom:0;width:25px;background:var(--azul)}
+.std::after{content:"";position:absolute;left:25px;top:0;bottom:0;width:18px;background:var(--naranja)}
+.std .logo-ice{position:absolute;top:12px;right:22px;height:46px}
+.kicker{position:absolute;top:28px;left:96px;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);font-weight:700}
+.kicker b{color:var(--naranja)}
+h1{font-family:"Calibri Light",Calibri,Carlito,"Segoe UI Light","Segoe UI",sans-serif;font-weight:300}
+h2{font-family:"Calibri Light",Calibri,Carlito,"Segoe UI Light","Segoe UI",sans-serif;font-weight:300;position:absolute;top:50px;left:96px;right:200px;font-size:42px;line-height:1.1;color:var(--teal)}
+.body{position:absolute;top:128px;left:96px;right:64px;bottom:58px;display:flex;flex-direction:column}
+h3{font-size:22px;font-weight:700;color:var(--tinta);margin-bottom:4px}
+p,li{font-size:21px;line-height:1.4}
+.muted{color:var(--gris)}
+.pie{position:absolute;left:96px;right:30px;bottom:16px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--gris)}
+.pie .izq{display:flex;align-items:center;gap:12px}
+.pie img{height:22px}
+.pie .num{font-weight:700;color:var(--teal);font-size:15px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:20px 22px;box-shadow:0 6px 18px rgba(0,80,80,.06)}
+.card.soft{background:var(--teal-ll)}
+.card.dark{background:var(--teal);border-color:var(--teal);color:#fff}
+.card.dark h3,.card.dark p{color:#fff}
+.banda{background:var(--teal);color:#fff;border-radius:12px;padding:14px 22px;font-size:19px;font-weight:700;margin-top:auto}
+.banda.nar{background:var(--naranja);color:#2b1e00}
+.ico{width:58px;height:58px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;flex:none}
+.ico img{width:30px;height:30px}
+.ico.nar{background:var(--naranja)}.ico.azu{background:var(--azul)}
+.ico.sm{width:46px;height:46px}.ico.sm img{width:24px;height:24px}
+.fila{display:flex;gap:16px;align-items:center}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px;min-height:0}
+.caso{padding:24px 24px}
+.fade{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.slide.active .fade{opacity:1;transform:none}
+.slide.active .d1{transition-delay:.12s}.slide.active .d2{transition-delay:.3s}.slide.active .d3{transition-delay:.48s}.slide.active .d4{transition-delay:.66s}.slide.active .d5{transition-delay:.84s}.slide.active .d6{transition-delay:1.02s}
+a{color:var(--azul2)}
+
+/* ---------- Portada (layout Title de ICEAI) ---------- */
+.portada .logo-grande{position:absolute;left:0;top:10px;width:684px}
+.portada .titulo{position:absolute;left:374px;top:158px;width:860px}
+.portada h1{font-size:72px;color:var(--teal);line-height:1.02}
+.portada .sub{font-size:28px;color:var(--tinta);margin-top:14px;font-style:italic}
+.portada .sub2{font-size:20px;color:var(--gris);margin-top:8px}
+.portada .autores{margin-top:20px;font-size:21px;color:var(--tinta)}
+.portada .autores b{color:var(--teal)}
+.portada .centro{display:flex;align-items:center;gap:16px;margin-top:14px}
+.portada .centro img{height:58px}
+.portada .centro span{font-size:16px;color:var(--gris);line-height:1.35}
+.portada .pilares{display:flex;gap:26px;margin-top:22px}
+.portada .pilar{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--gris)}
+.portada .pilar .ico{width:38px;height:38px}.portada .pilar .ico img{width:20px;height:20px}
+.portada .org-t{position:absolute;left:7px;top:576px;font-size:15px;color:var(--marron);font-weight:700}
+.portada .org{position:absolute;left:7px;top:620px;width:494px}
+.portada .cefire{position:absolute;left:514px;top:620px;height:48px}
+.portada .gva{position:absolute;left:660px;top:608px;height:80px}
+.portada .qr-pres{position:absolute;right:26px;top:18px;display:flex;align-items:center;gap:12px;text-align:right}
+.portada .qr-pres img{width:132px;height:132px;border:1px solid var(--linea);border-radius:8px;padding:4px;background:#fff}
+.portada .qr-pres b{display:block;font-size:17px;color:var(--teal)}.portada .qr-pres span{font-size:13px;color:var(--gris)}
+.portada .url{position:absolute;right:16px;bottom:10px;font-size:14px;color:var(--azul2)}
+
+/* ---------- Cierre (layout 8 de ICEAI) ---------- */
+.gracias .caja{position:absolute;left:0;top:0;width:1281px;height:470px;background:var(--amarillo);clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,28px 100%,0 calc(100% - 28px))}
+.gracias .banda-v{position:absolute;left:0;top:470px;width:1280px;height:28px;background:var(--verde);clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)}
+.gracias .txt{position:absolute;left:0;right:0;top:120px;text-align:center}
+.gracias .txt h1{font-size:58px;color:#111;text-shadow:0 2px 3px rgba(0,0,0,.25)}
+.gracias .txt p{font-size:24px;margin-top:22px;color:#2b2200}
+.gracias .txt .contacto{font-size:25px;margin-top:10px;color:#3a2e00;line-height:1.3}.gracias .txt .contacto b{color:#111}.gracias .txt .contacto span{font-size:22px;margin-left:10px}.gracias .txt .contacto+.contacto{margin-top:6px}
+.gracias .logo-c{position:absolute;left:330px;top:514px;width:684px}
+.gracias .logo-ies{position:absolute;right:40px;top:560px;height:64px}
+
+/* ---------- Vídeo 3D ---------- */
+.vid-wrap{position:relative;flex:1;min-height:0;aspect-ratio:16/9;max-width:100%;align-self:center;border-radius:14px;overflow:hidden;background:#0a0d1c;box-shadow:0 10px 30px rgba(0,40,40,.18)}
+.vid-wrap video{width:100%;height:100%;object-fit:contain;display:block;cursor:pointer}
+.vid-bar{display:flex;align-items:center;gap:14px;margin-top:12px}
+.vid-bar .aviso{font-size:14px;color:var(--gris);margin-left:auto}
+button.btn{font:inherit;font-size:16px;font-weight:700;padding:9px 18px;border-radius:999px;border:2px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer}
+button.btn.sec{background:#fff;color:var(--teal)}
+button.btn:hover{filter:brightness(1.08)}
+.yt-lista{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:14px 16px;box-shadow:0 6px 18px rgba(0,80,80,.06)}
+.yt-cab{display:flex;align-items:center;gap:10px;margin-bottom:12px}.yt-cab b{font-size:16px;flex:1}.yt-cab>span:last-child{font-size:13px;color:var(--gris)}
+.yt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.yt-grid a{text-decoration:none;color:var(--tinta)}.yt-grid img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block}
+.yt-grid span{display:block;font-size:13px;line-height:1.25;margin-top:5px}.yt-grid span b{color:#e02b2b;margin-right:3px}
+.chip{position:absolute;right:16px;top:14px;background:rgba(10,13,28,.72);color:#fff;font-size:15px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2)}
+
+/* ---------- Visor 3D interactivo ---------- */
+#visor{position:fixed;inset:0;z-index:50;background:#0a0d1c;display:none}
+#visor.on{display:block}
+#visor iframe{width:100%;height:100%;border:0;display:block}
+#visor .cerrar{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:51;font:700 15px Calibri,Carlito,"Segoe UI",sans-serif;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(13,17,40,.85);color:#fff;cursor:pointer}
+
+/* ---------- específicos ---------- */
+.disp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.disp figure{background:var(--teal-ll);border:1px dashed #b8d2d2;border-radius:10px;height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px}
+.disp img{max-height:84px;max-width:100%;mix-blend-mode:multiply}
+.disp figcaption{font-size:12px;color:var(--gris);margin-top:4px}
+.traza{display:flex;align-items:stretch;gap:0;margin-top:18px}
+.paso{flex:1;background:var(--teal-ll);border:1px solid var(--linea);border-radius:14px;padding:30px 10px;text-align:center}
+.paso .n{width:28px;height:28px;border-radius:50%;background:var(--naranja);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:15px}
+.paso .ico{margin:0 auto 10px}
+.paso b{display:block;font-size:22px}
+.paso span{font-size:17px;color:var(--gris)}
+.paso .ico{width:70px;height:70px}.paso .ico img{width:36px;height:36px}
+.flecha{width:30px;display:flex;align-items:center;justify-content:center;color:var(--naranja);font-size:30px;font-weight:700}
+.big{font-size:96px;font-weight:700;line-height:1;color:#fff}
+.qr{width:150px;height:150px;border:1px solid var(--linea);border-radius:8px;padding:6px;background:#fff}
+.caso{display:flex;gap:14px;align-items:center}
+.caso b{font-size:22px;display:block}.caso span{font-size:18px;color:var(--gris)}
+
+#reloj{position:absolute;right:62px;bottom:11px;z-index:15;display:none;align-items:center;gap:6px;font:700 15px Calibri,Carlito,"Segoe UI",sans-serif;color:var(--teal);background:rgba(255,255,255,.85);border:1px solid var(--linea);border-radius:999px;padding:3px 10px 3px 8px;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none}
+#reloj.on{display:flex}#reloj.pausa{color:var(--gris)}#reloj svg{width:15px;height:15px}
+#prog{position:fixed;left:0;bottom:0;height:3px;background:var(--naranja);z-index:20;transition:width .3s}
+#hud{position:fixed;left:50%;transform:translateX(-50%);top:6px;font:12px Calibri,Carlito,"Segoe UI",sans-serif;color:#7d9096;z-index:20;opacity:.0;transition:opacity .3s}
+body:hover #hud{opacity:.8}
+#notas{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:rgba(10,20,22,.94);color:#e8f2f2;font:18px/1.45 Calibri,Carlito,"Segoe UI",sans-serif;padding:14px 22px 18px;z-index:30;display:none;white-space:pre-line}
+#notas.on{display:block}
+@media print{
+  html,body{background:#fff}
+  #stage{position:static;display:block}
+  #deck{transform:none!important;width:auto;height:auto}
+  .slide{position:relative;opacity:1;width:1280px;height:720px;page-break-after:always;break-after:page}
+  .fade{opacity:1;transform:none}
+  *{animation:none!important;transition:none!important}
+  .pop{opacity:1!important;transform:none!important}
+  .trazo{stroke-dashoffset:0!important}
+  .yt-lista{box-shadow:none}
+  #hud,#prog,#notas,#visor,#reloj,.vid-bar button{display:none!important}
+  @page{size:1280px 720px;margin:0}
+}
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck">
+<div id="reloj" title="Tiempo de presentación · T pausa/reanuda · 0 reinicia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><span id="relojT">00:00</span></div>
+
+<!-- 1 · PORTADA -->
+<section class="slide portada" data-notas="Presentación. 20 minutos en total. Reparto en dos bloques: 1.ª parte, Edgar (diapositivas 1-9: el centro y la red de excelencia, introducción, el centro en 3D, instalación y plataforma) · 2.ª parte, José Ramón (10-21: arquitectura, curso 2025-26 —reto del dato, dos vías, casos, vídeos y kit—, curso 2026-27 —formación MLOps y CENTINELA 2.0— y cierre). Al empezar: «En la esquina tenéis un QR con la presentación, el PDF y el kit; no hace falta tomar notas».">
+  <img class="logo-grande" src="media/iceai_logo.jpg" alt="ICEAI · International Congress on Educational Artificial Intelligence">
+  <div class="titulo">
+    <h1 class="fade d1">CENTINELA+<br><span style="font-size:.62em">Physical IA en el aula</span></h1>
+    <p class="sub fade d2">Cuando el propio instituto se convierte en el mejor laboratorio</p>
+    <p class="sub2 fade d2">Qué hemos montado y cómo tu centro puede reutilizarlo</p>
+    <div class="pilares fade d3">
+      <div class="pilar"><span class="ico"><img src="media/i_sost.png" alt=""></span>Sostenibilidad</div>
+      <div class="pilar"><span class="ico nar"><img src="media/i_energia.png" alt=""></span>Energía</div>
+      <div class="pilar"><span class="ico azu"><img src="media/i_ia.png" alt=""></span>IA</div>
+      <div class="pilar"><span class="ico"><img src="media/i_edu.png" alt=""></span>Educación</div>
+    </div>
+    <p class="autores fade d4"><b>Edgar Carbonell</b> · <b>José Ramón Cebolla</b> </p>
+    <div class="centro fade d4"><img src="media/logo_simarro.png" alt="IES Dr. Lluís Simarro"><span>IES Dr. Lluís Simarro · Xàtiva<br>Centro de Excelencia de FP en IA y Big Data</span></div>
+  </div>
+  <div class="org-t">ORGANISING:</div>
+  <img class="org" src="media/organizadores.png" alt="Organizadores">
+  <img class="cefire" src="media/cefire.png" alt="CEFIRE">
+  <img class="gva" src="media/gva.png" alt="Generalitat Valenciana">
+  <a class="qr-pres fade d4" href="https://edcarbonellsimarro.github.io/ICEAI/" target="_blank" rel="noopener" style="text-decoration:none"><div><b>Llévate la presentación</b><span>PDF, versión interactiva y kit<br>edcarbonellsimarro.github.io/ICEAI</span></div><img src="media/qr_presentacion.png" alt="QR a la presentación"></a>
+  <div class="url">https://iceai.myeducationcongress.org</div>
+</section>
+
+<!-- C1 · EL CENTRO -->
+<section class="slide std" data-k="EL CENTRO · <b>EDGAR</b>" data-notas="Quiénes somos: el IES Dr. Lluís Simarro de Xàtiva, Centro de Excelencia de FP en Inteligencia Artificial y Big Data, dentro de la Red Estatal de Centros de Excelencia (seleccionado en 2025). Los tres proyectos del PP3: IA Simarro, AI Secure Campus y CENTINELA+. Hoy hablamos de CENTINELA+. El QR lleva a la web del centro.">
+  <div aria-hidden="true" style="position:absolute;top:0;right:0;bottom:0;width:560px;background:url(media/fachada_simarro.jpg) 30% -129px/auto 118% no-repeat"></div><div aria-hidden="true" style="position:absolute;top:0;right:0;bottom:0;width:560px;background:linear-gradient(to right,#fff 0%,rgba(255,255,255,.55) 18%,rgba(255,255,255,0) 45%)"></div>
+  <h2>IES Dr. Lluís Simarro · Xàtiva</h2>
+  <div class="body" style="flex-direction:row;gap:40px">
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;min-width:0">
+      <img class="fade d1" src="media/logo_simarro.png" alt="IES Dr. Lluís Simarro" style="width:330px">
+      <div class="fade d2">
+        <p style="font-size:19px;color:var(--gris);letter-spacing:.06em;text-transform:uppercase;font-weight:700">Centro de Excelencia de Formación Profesional</p>
+        <p style="font-size:50px;line-height:1.05;font-weight:700;color:var(--teal);margin-top:6px">Inteligencia Artificial<br><span style="color:var(--naranja)">y Big Data</span></p>
+        <p class="muted" style="font-size:19px;margin-top:10px">Red Estatal de Centros de Excelencia de FP · seleccionado en 2025</p>
+      </div>
+      <div class="fade d4" style="display:flex;align-items:center;gap:16px">
+        <a href="https://ieslluissimarro.org/projectes/excelencia/" target="_blank" rel="noopener" style="display:block;width:132px;height:132px;background:#fff;border:2px solid var(--teal);border-radius:10px;padding:4px;flex:none"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="M4,4h1v1h-1z M5,4h1v1h-1z M6,4h1v1h-1z M7,4h1v1h-1z M8,4h1v1h-1z M9,4h1v1h-1z M10,4h1v1h-1z M13,4h1v1h-1z M14,4h1v1h-1z M15,4h1v1h-1z M18,4h1v1h-1z M20,4h1v1h-1z M23,4h1v1h-1z M24,4h1v1h-1z M26,4h1v1h-1z M27,4h1v1h-1z M30,4h1v1h-1z M31,4h1v1h-1z M32,4h1v1h-1z M33,4h1v1h-1z M34,4h1v1h-1z M35,4h1v1h-1z M36,4h1v1h-1z M4,5h1v1h-1z M10,5h1v1h-1z M14,5h1v1h-1z M15,5h1v1h-1z M16,5h1v1h-1z M19,5h1v1h-1z M22,5h1v1h-1z M26,5h1v1h-1z M28,5h1v1h-1z M30,5h1v1h-1z M36,5h1v1h-1z M4,6h1v1h-1z M6,6h1v1h-1z M7,6h1v1h-1z M8,6h1v1h-1z M10,6h1v1h-1z M12,6h1v1h-1z M13,6h1v1h-1z M14,6h1v1h-1z M15,6h1v1h-1z M16,6h1v1h-1z M18,6h1v1h-1z M19,6h1v1h-1z M23,6h1v1h-1z M25,6h1v1h-1z M30,6h1v1h-1z M32,6h1v1h-1z M33,6h1v1h-1z M34,6h1v1h-1z M36,6h1v1h-1z M4,7h1v1h-1z M6,7h1v1h-1z M7,7h1v1h-1z M8,7h1v1h-1z M10,7h1v1h-1z M12,7h1v1h-1z M13,7h1v1h-1z M14,7h1v1h-1z M15,7h1v1h-1z M16,7h1v1h-1z M19,7h1v1h-1z M22,7h1v1h-1z M26,7h1v1h-1z M27,7h1v1h-1z M28,7h1v1h-1z M30,7h1v1h-1z M32,7h1v1h-1z M33,7h1v1h-1z M34,7h1v1h-1z M36,7h1v1h-1z M4,8h1v1h-1z M6,8h1v1h-1z M7,8h1v1h-1z M8,8h1v1h-1z M10,8h1v1h-1z M12,8h1v1h-1z M13,8h1v1h-1z M18,8h1v1h-1z M19,8h1v1h-1z M20,8h1v1h-1z M24,8h1v1h-1z M25,8h1v1h-1z M27,8h1v1h-1z M30,8h1v1h-1z M32,8h1v1h-1z M33,8h1v1h-1z M34,8h1v1h-1z M36,8h1v1h-1z M4,9h1v1h-1z M10,9h1v1h-1z M12,9h1v1h-1z M13,9h1v1h-1z M15,9h1v1h-1z M16,9h1v1h-1z M17,9h1v1h-1z M21,9h1v1h-1z M22,9h1v1h-1z M23,9h1v1h-1z M25,9h1v1h-1z M26,9h1v1h-1z M30,9h1v1h-1z M36,9h1v1h-1z M4,10h1v1h-1z M5,10h1v1h-1z M6,10h1v1h-1z M7,10h1v1h-1z M8,10h1v1h-1z M9,10h1v1h-1z M10,10h1v1h-1z M12,10h1v1h-1z M14,10h1v1h-1z M16,10h1v1h-1z M18,10h1v1h-1z M20,10h1v1h-1z M22,10h1v1h-1z M24,10h1v1h-1z M26,10h1v1h-1z M28,10h1v1h-1z M30,10h1v1h-1z M31,10h1v1h-1z M32,10h1v1h-1z M33,10h1v1h-1z M34,10h1v1h-1z M35,10h1v1h-1z M36,10h1v1h-1z M12,11h1v1h-1z M15,11h1v1h-1z M16,11h1v1h-1z M20,11h1v1h-1z M22,11h1v1h-1z M23,11h1v1h-1z M24,11h1v1h-1z M25,11h1v1h-1z M26,11h1v1h-1z M4,12h1v1h-1z M6,12h1v1h-1z M7,12h1v1h-1z M8,12h1v1h-1z M9,12h1v1h-1z M10,12h1v1h-1z M13,12h1v1h-1z M15,12h1v1h-1z M16,12h1v1h-1z M17,12h1v1h-1z M18,12h1v1h-1z M20,12h1v1h-1z M21,12h1v1h-1z M23,12h1v1h-1z M24,12h1v1h-1z M26,12h1v1h-1z M28,12h1v1h-1z M30,12h1v1h-1z M31,12h1v1h-1z M32,12h1v1h-1z M33,12h1v1h-1z M34,12h1v1h-1z M8,13h1v1h-1z M9,13h1v1h-1z M13,13h1v1h-1z M14,13h1v1h-1z M16,13h1v1h-1z M17,13h1v1h-1z M20,13h1v1h-1z M21,13h1v1h-1z M22,13h1v1h-1z M23,13h1v1h-1z M24,13h1v1h-1z M25,13h1v1h-1z M27,13h1v1h-1z M30,13h1v1h-1z M31,13h1v1h-1z M33,13h1v1h-1z M34,13h1v1h-1z M36,13h1v1h-1z M4,14h1v1h-1z M5,14h1v1h-1z M6,14h1v1h-1z M8,14h1v1h-1z M9,14h1v1h-1z M10,14h1v1h-1z M12,14h1v1h-1z M13,14h1v1h-1z M14,14h1v1h-1z M17,14h1v1h-1z M18,14h1v1h-1z M19,14h1v1h-1z M20,14h1v1h-1z M21,14h1v1h-1z M24,14h1v1h-1z M28,14h1v1h-1z M29,14h1v1h-1z M32,14h1v1h-1z M34,14h1v1h-1z M35,14h1v1h-1z M5,15h1v1h-1z M6,15h1v1h-1z M9,15h1v1h-1z M15,15h1v1h-1z M16,15h1v1h-1z M17,15h1v1h-1z M20,15h1v1h-1z M21,15h1v1h-1z M22,15h1v1h-1z M25,15h1v1h-1z M26,15h1v1h-1z M29,15h1v1h-1z M32,15h1v1h-1z M33,15h1v1h-1z M34,15h1v1h-1z M35,15h1v1h-1z M6,16h1v1h-1z M7,16h1v1h-1z M8,16h1v1h-1z M10,16h1v1h-1z M12,16h1v1h-1z M13,16h1v1h-1z M14,16h1v1h-1z M15,16h1v1h-1z M18,16h1v1h-1z M20,16h1v1h-1z M24,16h1v1h-1z M26,16h1v1h-1z M27,16h1v1h-1z M28,16h1v1h-1z M29,16h1v1h-1z M31,16h1v1h-1z M32,16h1v1h-1z M33,16h1v1h-1z M35,16h1v1h-1z M4,17h1v1h-1z M13,17h1v1h-1z M19,17h1v1h-1z M21,17h1v1h-1z M22,17h1v1h-1z M27,17h1v1h-1z M29,17h1v1h-1z M30,17h1v1h-1z M34,17h1v1h-1z M35,17h1v1h-1z M36,17h1v1h-1z M6,18h1v1h-1z M8,18h1v1h-1z M9,18h1v1h-1z M10,18h1v1h-1z M13,18h1v1h-1z M14,18h1v1h-1z M16,18h1v1h-1z M18,18h1v1h-1z M19,18h1v1h-1z M20,18h1v1h-1z M21,18h1v1h-1z M24,18h1v1h-1z M25,18h1v1h-1z M28,18h1v1h-1z M29,18h1v1h-1z M30,18h1v1h-1z M32,18h1v1h-1z M33,18h1v1h-1z M35,18h1v1h-1z M4,19h1v1h-1z M6,19h1v1h-1z M11,19h1v1h-1z M13,19h1v1h-1z M16,19h1v1h-1z M17,19h1v1h-1z M18,19h1v1h-1z M19,19h1v1h-1z M25,19h1v1h-1z M26,19h1v1h-1z M29,19h1v1h-1z M30,19h1v1h-1z M32,19h1v1h-1z M33,19h1v1h-1z M34,19h1v1h-1z M8,20h1v1h-1z M10,20h1v1h-1z M14,20h1v1h-1z M15,20h1v1h-1z M16,20h1v1h-1z M19,20h1v1h-1z M21,20h1v1h-1z M22,20h1v1h-1z M26,20h1v1h-1z M27,20h1v1h-1z M28,20h1v1h-1z M29,20h1v1h-1z M31,20h1v1h-1z M32,20h1v1h-1z M33,20h1v1h-1z M36,20h1v1h-1z M4,21h1v1h-1z M7,21h1v1h-1z M8,21h1v1h-1z M9,21h1v1h-1z M12,21h1v1h-1z M14,21h1v1h-1z M15,21h1v1h-1z M16,21h1v1h-1z M22,21h1v1h-1z M23,21h1v1h-1z M24,21h1v1h-1z M26,21h1v1h-1z M27,21h1v1h-1z M30,21h1v1h-1z M31,21h1v1h-1z M33,21h1v1h-1z M34,21h1v1h-1z M36,21h1v1h-1z M7,22h1v1h-1z M8,22h1v1h-1z M9,22h1v1h-1z M10,22h1v1h-1z M11,22h1v1h-1z M13,22h1v1h-1z M15,22h1v1h-1z M18,22h1v1h-1z M19,22h1v1h-1z M20,22h1v1h-1z M22,22h1v1h-1z M24,22h1v1h-1z M25,22h1v1h-1z M30,22h1v1h-1z M31,22h1v1h-1z M32,22h1v1h-1z M34,22h1v1h-1z M35,22h1v1h-1z M8,23h1v1h-1z M11,23h1v1h-1z M14,23h1v1h-1z M15,23h1v1h-1z M16,23h1v1h-1z M17,23h1v1h-1z M20,23h1v1h-1z M24,23h1v1h-1z M25,23h1v1h-1z M26,23h1v1h-1z M27,23h1v1h-1z M28,23h1v1h-1z M31,23h1v1h-1z M32,23h1v1h-1z M33,23h1v1h-1z M34,23h1v1h-1z M36,23h1v1h-1z M4,24h1v1h-1z M5,24h1v1h-1z M6,24h1v1h-1z M7,24h1v1h-1z M10,24h1v1h-1z M11,24h1v1h-1z M12,24h1v1h-1z M13,24h1v1h-1z M16,24h1v1h-1z M17,24h1v1h-1z M19,24h1v1h-1z M22,24h1v1h-1z M23,24h1v1h-1z M26,24h1v1h-1z M28,24h1v1h-1z M29,24h1v1h-1z M31,24h1v1h-1z M32,24h1v1h-1z M33,24h1v1h-1z M36,24h1v1h-1z M4,25h1v1h-1z M5,25h1v1h-1z M6,25h1v1h-1z M7,25h1v1h-1z M8,25h1v1h-1z M11,25h1v1h-1z M12,25h1v1h-1z M13,25h1v1h-1z M16,25h1v1h-1z M18,25h1v1h-1z M19,25h1v1h-1z M20,25h1v1h-1z M21,25h1v1h-1z M24,25h1v1h-1z M25,25h1v1h-1z M27,25h1v1h-1z M30,25h1v1h-1z M31,25h1v1h-1z M33,25h1v1h-1z M34,25h1v1h-1z M36,25h1v1h-1z M4,26h1v1h-1z M7,26h1v1h-1z M8,26h1v1h-1z M10,26h1v1h-1z M11,26h1v1h-1z M13,26h1v1h-1z M18,26h1v1h-1z M21,26h1v1h-1z M23,26h1v1h-1z M30,26h1v1h-1z M32,26h1v1h-1z M34,26h1v1h-1z M35,26h1v1h-1z M4,27h1v1h-1z M8,27h1v1h-1z M11,27h1v1h-1z M14,27h1v1h-1z M15,27h1v1h-1z M16,27h1v1h-1z M20,27h1v1h-1z M22,27h1v1h-1z M23,27h1v1h-1z M24,27h1v1h-1z M25,27h1v1h-1z M26,27h1v1h-1z M29,27h1v1h-1z M31,27h1v1h-1z M33,27h1v1h-1z M34,27h1v1h-1z M35,27h1v1h-1z M4,28h1v1h-1z M8,28h1v1h-1z M9,28h1v1h-1z M10,28h1v1h-1z M17,28h1v1h-1z M21,28h1v1h-1z M23,28h1v1h-1z M26,28h1v1h-1z M28,28h1v1h-1z M29,28h1v1h-1z M30,28h1v1h-1z M31,28h1v1h-1z M32,28h1v1h-1z M12,29h1v1h-1z M15,29h1v1h-1z M16,29h1v1h-1z M20,29h1v1h-1z M21,29h1v1h-1z M22,29h1v1h-1z M23,29h1v1h-1z M24,29h1v1h-1z M25,29h1v1h-1z M26,29h1v1h-1z M27,29h1v1h-1z M28,29h1v1h-1z M32,29h1v1h-1z M34,29h1v1h-1z M36,29h1v1h-1z M4,30h1v1h-1z M5,30h1v1h-1z M6,30h1v1h-1z M7,30h1v1h-1z M8,30h1v1h-1z M9,30h1v1h-1z M10,30h1v1h-1z M14,30h1v1h-1z M16,30h1v1h-1z M17,30h1v1h-1z M19,30h1v1h-1z M21,30h1v1h-1z M24,30h1v1h-1z M25,30h1v1h-1z M27,30h1v1h-1z M28,30h1v1h-1z M30,30h1v1h-1z M32,30h1v1h-1z M34,30h1v1h-1z M35,30h1v1h-1z M4,31h1v1h-1z M10,31h1v1h-1z M12,31h1v1h-1z M17,31h1v1h-1z M18,31h1v1h-1z M21,31h1v1h-1z M22,31h1v1h-1z M25,31h1v1h-1z M26,31h1v1h-1z M27,31h1v1h-1z M28,31h1v1h-1z M32,31h1v1h-1z M33,31h1v1h-1z M34,31h1v1h-1z M35,31h1v1h-1z M36,31h1v1h-1z M4,32h1v1h-1z M6,32h1v1h-1z M7,32h1v1h-1z M8,32h1v1h-1z M10,32h1v1h-1z M12,32h1v1h-1z M15,32h1v1h-1z M17,32h1v1h-1z M18,32h1v1h-1z M19,32h1v1h-1z M20,32h1v1h-1z M23,32h1v1h-1z M28,32h1v1h-1z M29,32h1v1h-1z M30,32h1v1h-1z M31,32h1v1h-1z M32,32h1v1h-1z M33,32h1v1h-1z M35,32h1v1h-1z M36,32h1v1h-1z M4,33h1v1h-1z M6,33h1v1h-1z M7,33h1v1h-1z M8,33h1v1h-1z M10,33h1v1h-1z M12,33h1v1h-1z M14,33h1v1h-1z M15,33h1v1h-1z M19,33h1v1h-1z M21,33h1v1h-1z M22,33h1v1h-1z M25,33h1v1h-1z M27,33h1v1h-1z M28,33h1v1h-1z M29,33h1v1h-1z M32,33h1v1h-1z M33,33h1v1h-1z M34,33h1v1h-1z M35,33h1v1h-1z M36,33h1v1h-1z M4,34h1v1h-1z M6,34h1v1h-1z M7,34h1v1h-1z M8,34h1v1h-1z M10,34h1v1h-1z M12,34h1v1h-1z M14,34h1v1h-1z M17,34h1v1h-1z M18,34h1v1h-1z M19,34h1v1h-1z M20,34h1v1h-1z M21,34h1v1h-1z M24,34h1v1h-1z M27,34h1v1h-1z M28,34h1v1h-1z M30,34h1v1h-1z M31,34h1v1h-1z M33,34h1v1h-1z M34,34h1v1h-1z M4,35h1v1h-1z M10,35h1v1h-1z M13,35h1v1h-1z M14,35h1v1h-1z M15,35h1v1h-1z M18,35h1v1h-1z M19,35h1v1h-1z M23,35h1v1h-1z M24,35h1v1h-1z M25,35h1v1h-1z M26,35h1v1h-1z M32,35h1v1h-1z M33,35h1v1h-1z M34,35h1v1h-1z M4,36h1v1h-1z M5,36h1v1h-1z M6,36h1v1h-1z M7,36h1v1h-1z M8,36h1v1h-1z M9,36h1v1h-1z M10,36h1v1h-1z M12,36h1v1h-1z M18,36h1v1h-1z M19,36h1v1h-1z M20,36h1v1h-1z M21,36h1v1h-1z M23,36h1v1h-1z M26,36h1v1h-1z M27,36h1v1h-1z M28,36h1v1h-1z M29,36h1v1h-1z M30,36h1v1h-1z M31,36h1v1h-1z M33,36h1v1h-1z M35,36h1v1h-1z" fill="#1e2a2e"/></svg></a>
+        <div><p style="font-size:19px;font-weight:700;color:var(--teal)">Conoce el centro</p><p class="muted" style="font-size:15px">ieslluissimarro.org/projectes/excelencia</p></div>
+      </div>
+    </div>
+    <div style="width:440px;display:flex;flex-direction:column;justify-content:space-evenly">
+      <div class="card fade d2" style="background:#fff;border:2px solid var(--teal);box-shadow:0 8px 22px rgba(0,0,0,.28);padding:16px 20px;display:flex;gap:16px;align-items:center"><span class="ico "><img src="media/i_ia.png" alt=""></span><div><p style="font-size:25px;line-height:1.15"><b>IA Simarro</b></p><p style="font-size:18px;margin-top:4px;color:var(--gris)">Soberanía del dato</p></div></div>
+      <div class="card fade d3" style="background:#fff;border:2px solid var(--teal);box-shadow:0 8px 22px rgba(0,0,0,.28);padding:16px 20px;display:flex;gap:16px;align-items:center"><span class="ico azu"><img src="media/i_robusto.png" alt=""></span><div><p style="font-size:25px;line-height:1.15"><b>AI Secure Campus</b></p><p style="font-size:18px;margin-top:4px;color:var(--gris)">Ciberseguridad del campus con IA</p></div></div>
+      <div class="card dark fade d4" style="border:2px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.28);padding:16px 20px;display:flex;gap:16px;align-items:center"><span class="ico nar"><img src="media/i_edificio.png" alt=""></span><div><p style="font-size:25px;line-height:1.15"><b>CENTINELA+</b></p><p style="font-size:18px;margin-top:4px;color:#e3f4f4">Edificio inteligente como laboratorio vivo</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- C2 · RED DE CENTROS DE EXCELENCIA -->
+<section class="slide std" data-k="UNA RED, UN PROYECTO · <b>EDGAR</b>" data-notas="En España hay cuatro centros de excelencia de FP en IA y Big Data: Xàtiva, Cartagena, Talavera de la Reina y Muskiz. Se encienden uno a uno y las guías punteadas convergen en CENTINELA: el proyecto que se ha tomado como eje común de los cuatro centros.">
+  <h2>Cuatro centros de excelencia, un proyecto común</h2>
+  <div class="body" style="flex-direction:row;gap:24px;top:112px;bottom:44px">
+    <div style="width:330px;display:flex;flex-direction:column;gap:18px;justify-content:center">
+      <div class="card dark fade d1" style="text-align:center;padding:22px"><div class="big" style="font-size:110px">4</div><p style="font-size:24px;margin-top:8px;line-height:1.3">centros de excelencia de FP en IA y Big Data en España</p></div>
+      <div class="card soft fade d3" style="padding:22px"><p style="font-size:25px;line-height:1.35"><b style="color:var(--teal)">CENTINELA</b> es el eje común que comparten los cuatro centros.</p></div>
+    </div>
+    <div class="fade d1" style="flex:1;min-width:0;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 1040 869" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa de España con los cuatro centros de excelencia de FP en IA y Big Data unidos por CENTINELA"><style>.pt{font:700 15px Calibri,Carlito,"Segoe UI",sans-serif;fill:#b5c0c0;letter-spacing:.2em}.mar{font:700 15px Calibri,Carlito,"Segoe UI",sans-serif;fill:#a9c6d2;letter-spacing:.2em}.cn{font:700 34px Calibri,Carlito,"Segoe UI",sans-serif;fill:#1e2a2e}.cl{font:23px Calibri,Carlito,"Segoe UI",sans-serif;fill:#5d6b70}.hub{font:700 34px Calibri,Carlito,"Segoe UI",sans-serif;fill:#fff;letter-spacing:.04em}.hub2{font:21px Calibri,Carlito,"Segoe UI",sans-serif;fill:#cdeeee}.slide.active .pop{animation:pop .5s cubic-bezier(.3,1.6,.6,1) both}.pop{opacity:0}@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}.slide.active .trazo{animation:traza 1.1s ease-out forwards}@keyframes traza{to{stroke-dashoffset:0}}.flujo{animation:fluye 1s linear infinite}@keyframes fluye{to{stroke-dashoffset:-10}}.pulso{animation:pulso 2s ease-out infinite;transform-box:fill-box;transform-origin:center}.pulso2{animation:pulso 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pulso{0%{transform:scale(1);opacity:.35}100%{transform:scale(2.2);opacity:0}}</style><path d="M58.5 278.8 L107.1 255.8 L126.9 276.0 L176.2 268.6 L218.5 271.4 L241.7 308.2 L195.2 356.0 L204.4 423.2 L190.3 481.2 L172.7 519.8 L190.3 556.6 L169.1 598.0 L190.3 634.8 L158.6 676.2 L162.1 710.2 L123.3 725.9 L77.5 715.8 L50.0 725.0 L64.1 639.4 L57.8 593.4 L35.2 596.2 L14.8 568.6 L24.7 510.6 L56.4 437.0 L74.0 363.4 L59.9 303.6 Z" fill="#eef1f1" stroke="#d6dddd" stroke-width="1"/><path d="M558.2 140.8 L544.1 145.4 L475.7 138.0 L415.8 131.6 L348.9 136.2 L284.7 123.3 L271.3 114.1 L187.5 125.1 L142.4 102.1 L102.2 130.6 L91.6 140.8 L62.7 145.4 L30.3 185.8 L45.1 196.0 L49.3 216.2 L56.4 246.6 L58.5 278.8 L107.1 255.8 L126.9 276.0 L176.2 268.6 L218.5 271.4 L241.7 308.2 L195.2 356.0 L204.4 423.2 L190.3 481.2 L172.7 519.8 L190.3 556.6 L169.1 598.0 L190.3 634.8 L158.6 676.2 L162.1 710.2 L193.8 706.6 L222.0 726.8 L235.4 747.0 L240.3 770.0 L258.6 802.2 L288.2 817.9 L306.6 806.8 L320.7 780.2 L372.1 752.6 L435.5 752.6 L510.2 742.4 L529.3 752.6 L553.2 714.8 L572.3 690.0 L614.6 674.4 L635.0 668.8 L635.7 636.6 L644.9 617.3 L649.8 602.6 L674.5 586.0 L699.8 567.6 L691.4 557.5 L672.3 544.6 L661.1 499.6 L668.1 481.2 L682.2 452.6 L712.5 417.7 L744.9 384.6 L771.7 348.7 L836.6 323.8 L881.0 297.2 L909.1 276.0 L917.6 237.4 L905.6 227.2 L873.9 227.2 L807.0 220.8 L785.8 211.6 L733.0 188.6 L683.6 202.4 L634.3 185.8 L585.0 171.1 Z" fill="#e3f1f1" stroke="#7fb8b8" stroke-width="1.6" stroke-linejoin="round"/><path d="M849.2 492.2 L863.3 478.4 L891.5 458.2 L909.1 455.4 L905.6 471.0 L928.9 476.6 L916.2 501.4 L898.6 518.0 L877.4 506.0 L859.8 499.6 Z" fill="#e3f1f1" stroke="#7fb8b8" stroke-width="1.2"/><path d="M952.8 457.2 L972.6 445.3 L988.8 461.8 L981.0 468.3 L958.5 458.2 Z" fill="#e3f1f1" stroke="#7fb8b8" stroke-width="1.2"/><path d="M768.2 553.8 L775.2 538.2 L796.4 533.6 L796.4 547.4 L782.3 556.6 Z" fill="#e3f1f1" stroke="#7fb8b8" stroke-width="1.2"/><path d="M780.9 568.6 L792.9 570.4 L785.8 575.9 Z" fill="#e3f1f1" stroke="#7fb8b8" stroke-width="1.2"/><text x="78" y="524" class="pt">PORTUGAL</text><text x="641" y="83" class="mar">FRANCIA</text><mask id="m_simarro"><path d="M647.0 543.7 L472.2 427.8" stroke="#fff" stroke-width="8" fill="none" stroke-dasharray="209.7" stroke-dashoffset="209.7" class="trazo" style="animation-delay:2.60s;--L:209.7"/></mask><path d="M647.0 543.7 L472.2 427.8" stroke="#F5A604" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none" mask="url(#m_simarro)" class="flujo"/><g class="pop" style="animation-delay:0.40s;transform-origin:647.0px 543.7px"><circle cx="647.0" cy="543.7" r="9" fill="#F5A604" opacity=".25" class="pulso"/><circle cx="647.0" cy="543.7" r="7" fill="#F5A604" stroke="#fff" stroke-width="2.5"/></g><g class="pop" style="animation-delay:0.55s;transform-origin:647.0px 543.7px"><line x1="647.0" y1="543.7" x2="647.0" y2="516.0" stroke="#F5A604" stroke-width="2"/><rect x="606.0" y="424.0" width="416" height="92" rx="14" fill="#fff" stroke="#F5A604" stroke-width="3.5"/><text x="622.0" y="464.0" class="cn">IES Dr. Lluís Simarro</text><text x="622.0" y="498.0" class="cl">Xàtiva · Comunitat Valenciana</text></g><mask id="m_carlos3"><path d="M613.8 670.7 L472.2 427.8" stroke="#fff" stroke-width="8" fill="none" stroke-dasharray="281.2" stroke-dashoffset="281.2" class="trazo" style="animation-delay:2.95s;--L:281.2"/></mask><path d="M613.8 670.7 L472.2 427.8" stroke="#F5A604" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none" mask="url(#m_carlos3)" class="flujo"/><g class="pop" style="animation-delay:0.90s;transform-origin:613.8px 670.7px"><circle cx="613.8" cy="670.7" r="9" fill="#008080" opacity=".25" class="pulso"/><circle cx="613.8" cy="670.7" r="7" fill="#008080" stroke="#fff" stroke-width="2.5"/></g><g class="pop" style="animation-delay:1.05s;transform-origin:613.8px 670.7px"><line x1="613.8" y1="670.7" x2="640.0" y2="726.0" stroke="#008080" stroke-width="2"/><rect x="640.0" y="726.0" width="324" height="92" rx="14" fill="#fff" stroke="#008080" stroke-width="2"/><text x="656.0" y="766.0" class="cn">CIFP Carlos III</text><text x="656.0" y="800.0" class="cl">Cartagena · Región de Murcia</text></g><mask id="m_ribera"><path d="M343.2 454.5 L472.2 427.8" stroke="#fff" stroke-width="8" fill="none" stroke-dasharray="131.7" stroke-dashoffset="131.7" class="trazo" style="animation-delay:3.30s;--L:131.7"/></mask><path d="M343.2 454.5 L472.2 427.8" stroke="#F5A604" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none" mask="url(#m_ribera)" class="flujo"/><g class="pop" style="animation-delay:1.40s;transform-origin:343.2px 454.5px"><circle cx="343.2" cy="454.5" r="9" fill="#008080" opacity=".25" class="pulso"/><circle cx="343.2" cy="454.5" r="7" fill="#008080" stroke="#fff" stroke-width="2.5"/></g><g class="pop" style="animation-delay:1.55s;transform-origin:343.2px 454.5px"><line x1="343.2" y1="454.5" x2="343.2" y2="564.0" stroke="#008080" stroke-width="2"/><rect x="50.0" y="564.0" width="474" height="92" rx="14" fill="#fff" stroke="#008080" stroke-width="2"/><text x="66.0" y="604.0" class="cn">IES Ribera del Tajo</text><text x="66.0" y="638.0" class="cl">Talavera de la Reina · Castilla-La Mancha</text></g><mask id="m_somorrostro"><path d="M464.4 145.4 L472.2 427.8" stroke="#fff" stroke-width="8" fill="none" stroke-dasharray="282.5" stroke-dashoffset="282.5" class="trazo" style="animation-delay:3.65s;--L:282.5"/></mask><path d="M464.4 145.4 L472.2 427.8" stroke="#F5A604" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none" mask="url(#m_somorrostro)" class="flujo"/><g class="pop" style="animation-delay:1.90s;transform-origin:464.4px 145.4px"><circle cx="464.4" cy="145.4" r="9" fill="#008080" opacity=".25" class="pulso"/><circle cx="464.4" cy="145.4" r="7" fill="#008080" stroke="#fff" stroke-width="2.5"/></g><g class="pop" style="animation-delay:2.05s;transform-origin:464.4px 145.4px"><line x1="464.4" y1="145.4" x2="464.4" y2="104.0" stroke="#008080" stroke-width="2"/><rect x="420.0" y="12.0" width="598" height="92" rx="14" fill="#fff" stroke="#008080" stroke-width="2"/><text x="436.0" y="52.0" class="cn">Centro de Formación Somorrostro</text><text x="436.0" y="86.0" class="cl">Muskiz · País Vasco</text></g><g class="pop" style="animation-delay:4.2s;transform-origin:472.2px 427.8px"><circle cx="472.2" cy="427.8" r="118" fill="#008080" opacity=".14" class="pulso2"/><circle cx="472.2" cy="427.8" r="96" fill="#008080" stroke="#fff" stroke-width="6"/><text x="472.2" y="427.8" text-anchor="middle" class="hub">CENTINELA</text><text x="472.2" y="455.8" text-anchor="middle" class="hub2">proyecto común</text></g></svg></div>
+  </div>
+</section>
+
+<!-- 2 · QUÉ SIGNIFICA -->
+<section class="slide std" data-k="INTRODUCCIÓN · <b>EDGAR</b>" data-notas="Qué es CENTINELA+. Acrónimo y la idea en una frase: el edificio como problema real y como laboratorio.">
+  <h2>Qué significa CENTINELA</h2>
+  <div class="body">
+    <div class="mid"><div class="card soft fade d1" style="display:flex;gap:30px;align-items:center;padding:30px 34px">
+      <div style="font-size:44px;font-weight:700;color:var(--teal);white-space:nowrap">CENTINELA+</div>
+      <p style="font-size:22px;font-style:italic"><b style="color:var(--naranja)">C</b>entro <b style="color:var(--naranja)">E</b>ducativo <b style="color:var(--naranja)">N</b>e<b style="color:var(--naranja)">T</b>work <b style="color:var(--naranja)">IN</b>teligente para el <b style="color:var(--naranja)">E</b>ntrenamiento, <b style="color:var(--naranja)">L</b>a investigación y el <b style="color:var(--naranja)">A</b>prendizaje</p>
+    </div>
+    <div class="card fade d2" style="display:flex;gap:26px;align-items:center;margin-top:26px;padding:28px 30px">
+      <span class="ico" style="width:76px;height:76px"><img src="media/i_edificio.png" alt="" style="width:40px;height:40px"></span>
+      <div><p style="font-size:15px;font-weight:700;color:var(--teal);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px">La idea en una frase</p>
+      <p style="font-size:28px;line-height:1.35">Convertir el propio edificio del instituto en un <b>edificio inteligente sostenible</b> que se monitoriza y optimiza con IA, y que a la vez es el <b style="color:var(--teal)">laboratorio real donde aprende el alumnado</b>.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 3 · PROBLEMA REAL -->
+<section class="slide std" data-k="EL PORQUÉ · <b>EDGAR</b>" data-notas="Partimos de un problema real del centro: consumo sin medir y climatización a mano.">
+  <h2>Un problema real, no inventado</h2>
+  <div class="body">
+    <div class="mid"><div class="grid2" style="grid-template-columns:1fr 1.1fr;align-items:stretch">
+      <div class="card soft fade d1" style="display:flex;align-items:center;padding:34px">
+        <p style="font-size:34px;line-height:1.3;font-style:italic;color:var(--teal)">“¿Por qué enseñar con problemas inventados cuando a nuestro alrededor tenemos problemas reales sin resolver?”</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;justify-content:center">
+        <div class="fila fade d2"><span class="ico nar"><img src="media/i_e7.png" alt=""></span><p style="font-size:23px">El centro consume energía a diario <b>sin saber cómo, cuándo ni dónde</b>.</p></div>
+        <div class="fila fade d3"><span class="ico"><img src="media/i_e8.png" alt=""></span><p style="font-size:23px">Las decisiones de climatización se toman <b>a mano</b>: sin ocupación ni previsión.</p></div>
+        <div class="fila fade d4"><span class="ico azu"><img src="media/i_energia.png" alt=""></span><p style="font-size:23px">Ese consumo se puede <b>optimizar de forma significativa</b> con la tecnología adecuada.</p></div>
+      </div>
+    </div></div>
+    <div class="banda fade d5">Eficiencia energética y formación: objetivos equivalentes. El edificio es el problema real… y ese problema es el aula.</div>
+  </div>
+</section>
+
+<!-- 5 · EL CENTRO EN 3D (VÍDEO EDIFICIO) -->
+<section class="slide std" data-k="EL CENTRO EN 3D · <b>EDGAR</b>" data-notas="Recorrido 3D del IES Simarro (≈25 s). Cada aula sensorizada es una zona del edificio: verde = bien, rojo = atención. A las 11:00 el recreo vacía las aulas.
+Para enseñar el aula por dentro: botón «Explorar en 3D» (interactivo), clic en un aula y «Entrar en el aula». Botón «Volver a la presentación» para salir.
+Aclarar: prototipo con datos simulados con las variables de CENTINELA+; volúmenes aproximados.">
+  <h2>El centro en 3D: un edificio que se mide</h2>
+  <div class="body">
+    <div class="vid-wrap fade d1">
+      <video id="v-edificio" poster="media/poster_edificio.jpg" muted playsinline preload="auto"><source src="media/centro3d_edificio.mp4" type="video/mp4"><source src="media/centro3d_edificio.webm" type="video/webm"></video>
+      <span class="chip">IES Dr. Lluís Simarro · vista general</span>
+    </div>
+    <div class="vid-bar">
+      <button class="btn" data-vid="v-edificio">⏯ Reproducir / pausar</button>
+      <button class="btn sec" data-visor="3d/edificio.html">Explorar en 3D (interactivo)</button>
+      <span class="aviso">Prototipo · datos simulados con las variables de CENTINELA+</span>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · INSTALACIÓN -->
+<section class="slide std" data-k="INSTALACIÓN · <b>EDGAR</b>" data-notas="Qué hay en cada aula: multisensor, actuadores y pasarela por planta. Botón «Dispositivos en 3D» para mostrarlos sobre el aula.">
+  <h2>Instalación CENTINELA: qué se ha montado</h2>
+  <div class="body">
+    <div class="grid2" style="grid-template-columns:1fr 1.05fr;gap:30px">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <p class="fade d1" style="font-size:15px;font-weight:700;letter-spacing:.12em;color:var(--naranja)">POR AULA</p>
+        <div class="fila fade d1"><span class="ico"><img src="media/i_multi.png" alt=""></span><p style="font-size:19px"><b>Multisensor:</b> ocupación, CO₂, temperatura, humedad, ruido y luminosidad, en continuo. <b>Medición eléctrica</b> de cada aula.</p></div>
+        <div class="fila fade d2"><span class="ico nar"><img src="media/i_act.png" alt=""></span><p style="font-size:19px"><b>Actuadores</b> sobre iluminación y climatización.</p></div>
+        <div class="fila fade d3"><span class="ico azu"><img src="media/i_energia.png" alt=""></span><p style="font-size:19px"><b>Pasarela de comunicación:</b> alimentación por planta y <i>gateway</i> de integración, con publicación de datos a la red.</p></div>
+        <div class="fade d4" style="margin-top:4px"><button class="btn sec" data-visor="3d/aula-dispositivos.html">Ver los dispositivos del aula en 3D</button></div>
+      </div>
+      <div class="disp fade d2">
+        <figure><img src="media/d_multisensor.jpg" alt=""><figcaption>Multisensor</figcaption></figure>
+        <figure><img src="media/d_bmsw.jpg" alt=""><figcaption>Actuador 4×16 A</figcaption></figure>
+        <figure><img src="media/d_valvula.jpg" alt=""><figcaption>Electroválvula</figcaption></figure>
+        <figure><img src="media/d_mh201.jpg" alt=""><figcaption>Pasarela MH201</figcaption></figure>
+        <figure><img src="media/d_hs.jpg" alt=""><figcaption>Servidor MyHome</figcaption></figure>
+        <figure><img src="media/d_e56.jpg" alt=""><figcaption>Fuente E56</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · EDIFICIO CONECTADO -->
+<section class="slide std" data-k="INSTALACIÓN · <b>EDGAR</b>" data-notas="Esquema real de la instalación: 34 aulas en 4 líneas de bus y 3 plantas. Cada línea tiene su cabecera (E56 alimenta el bus, F460 gestiona la línea, MH201 publica los datos por IP). Los puntos que viajan son los datos llegando por MQTT a la plataforma, y de ahí al alumnado. En gris, las aulas pendientes: candidatas a la fase 2.">
+  <h2>Edificio conectado</h2>
+  <div class="body">
+    <div class="fade d1" style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
+<svg viewBox="0 0 960 400" width="100%" height="100%" role="img" aria-label="Esquema de las 34 aulas conectadas en 4 líneas de bus" xmlns="http://www.w3.org/2000/svg"><style>.pl{font:700 14px Calibri,Carlito,"Segoe UI",sans-serif;fill:#5d6b70}.bl{font:700 11px Calibri,Carlito,"Segoe UI",sans-serif;fill:#9aa8ad;letter-spacing:.1em}.net{font:700 13px Calibri,Carlito,"Segoe UI",sans-serif;fill:#1e2a2e}.net2{font:12px Calibri,Carlito,"Segoe UI",sans-serif;fill:#5d6b70}.pt{font:700 20px Calibri,Carlito,"Segoe UI",sans-serif;fill:#fff}.pt2{font:700 16px Calibri,Carlito,"Segoe UI",sans-serif;fill:#fff}.pt3{font:11px Calibri,Carlito,"Segoe UI",sans-serif;fill:#cdeaea}.pt4{font:700 16px Calibri,Carlito,"Segoe UI",sans-serif;fill:#008080}.pt5{font:13px Calibri,Carlito,"Segoe UI",sans-serif;fill:#5d6b70}.lg{font:13px Calibri,Carlito,"Segoe UI",sans-serif;fill:#5d6b70}.aula{transition:transform .15s}</style><text x="18" y="66" class="pl">Planta 2</text><rect x="84" y="38" width="658" height="46" rx="8" fill="#f3f9f9" stroke="#d7e3e3"/><rect class="aula" x="92" y="46" width="21" height="30" rx="4" fill="#2FA8DF"><title>P2E01</title></rect><rect class="aula" x="116" y="46" width="21" height="30" rx="4" fill="#2FA8DF"><title>P2E02</title></rect><rect class="aula" x="140" y="46" width="21" height="30" rx="4" fill="#2FA8DF"><title>P2E03</title></rect><rect class="aula" x="164" y="46" width="21" height="30" rx="4" fill="#2FA8DF"><title>P2E04</title></rect><rect class="aula" x="188" y="46" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P2E05 · pendiente (fase 2)</title></rect><rect class="aula" x="212" y="46" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P2E06 · pendiente (fase 2)</title></rect><rect class="aula" x="310" y="46" width="21" height="30" rx="4" fill="#008080" stroke="#1e2a2e" stroke-width="2.4"><title>P2S01 · cabecera de línea</title></rect><rect class="aula" x="334" y="46" width="21" height="30" rx="4" fill="#008080"><title>P2S02</title></rect><rect class="aula" x="358" y="46" width="21" height="30" rx="4" fill="#008080"><title>P2S03</title></rect><rect class="aula" x="382" y="46" width="21" height="30" rx="4" fill="#008080"><title>P2S04</title></rect><rect class="aula" x="406" y="46" width="21" height="30" rx="4" fill="#008080"><title>P2S05</title></rect><rect class="aula" x="430" y="46" width="21" height="30" rx="4" fill="#008080"><title>P2S06</title></rect><rect class="aula" x="454" y="46" width="21" height="30" rx="4" fill="#008080"><title>P2S07</title></rect><rect class="aula" x="478" y="46" width="21" height="30" rx="4" fill="#008080"><title>P2S08</title></rect><rect class="aula" x="502" y="46" width="21" height="30" rx="4" fill="#8AB833" stroke="#1e2a2e" stroke-width="2.4"><title>P2S09 · cabecera de línea</title></rect><rect class="aula" x="526" y="46" width="21" height="30" rx="4" fill="#8AB833"><title>P2S10</title></rect><rect class="aula" x="550" y="46" width="21" height="30" rx="4" fill="#8AB833"><title>P2S11</title></rect><rect class="aula" x="574" y="46" width="21" height="30" rx="4" fill="#8AB833"><title>P2S12</title></rect><rect class="aula" x="598" y="46" width="21" height="30" rx="4" fill="#8AB833"><title>P2S13</title></rect><rect class="aula" x="622" y="46" width="21" height="30" rx="4" fill="#8AB833"><title>P2S14</title></rect><rect class="aula" x="646" y="46" width="21" height="30" rx="4" fill="#8AB833"><title>P2S15</title></rect><rect class="aula" x="670" y="46" width="21" height="30" rx="4" fill="#8AB833"><title>P2S16</title></rect><rect class="aula" x="694" y="46" width="21" height="30" rx="4" fill="#8AB833"><title>P2S17</title></rect><text x="92" y="33" class="bl">E</text><text x="310" y="33" class="bl">S</text><text x="18" y="196" class="pl">Planta 1</text><rect x="84" y="168" width="658" height="46" rx="8" fill="#f3f9f9" stroke="#d7e3e3"/><rect class="aula" x="92" y="176" width="21" height="30" rx="4" fill="#2FA8DF" stroke="#1e2a2e" stroke-width="2.4"><title>P1E01 · cabecera de línea</title></rect><rect class="aula" x="116" y="176" width="21" height="30" rx="4" fill="#2FA8DF"><title>P1E02</title></rect><rect class="aula" x="140" y="176" width="21" height="30" rx="4" fill="#2FA8DF"><title>P1E03</title></rect><rect class="aula" x="164" y="176" width="21" height="30" rx="4" fill="#2FA8DF"><title>P1E04</title></rect><rect class="aula" x="188" y="176" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P1E05 · pendiente (fase 2)</title></rect><rect class="aula" x="212" y="176" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P1E06 · pendiente (fase 2)</title></rect><rect class="aula" x="236" y="176" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P1E07 · pendiente (fase 2)</title></rect><rect class="aula" x="260" y="176" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P1E08 · pendiente (fase 2)</title></rect><rect class="aula" x="310" y="176" width="21" height="30" rx="4" fill="#F5A604" stroke="#1e2a2e" stroke-width="2.4"><title>P1S01 · cabecera de línea</title></rect><rect class="aula" x="334" y="176" width="21" height="30" rx="4" fill="#F5A604"><title>P1S02</title></rect><rect class="aula" x="358" y="176" width="21" height="30" rx="4" fill="#F5A604"><title>P1S03</title></rect><rect class="aula" x="382" y="176" width="21" height="30" rx="4" fill="#F5A604"><title>P1S04</title></rect><rect class="aula" x="406" y="176" width="21" height="30" rx="4" fill="#F5A604"><title>P1S05</title></rect><rect class="aula" x="430" y="176" width="21" height="30" rx="4" fill="#F5A604"><title>P1S06</title></rect><rect class="aula" x="454" y="176" width="21" height="30" rx="4" fill="#F5A604"><title>P1S06B</title></rect><rect class="aula" x="478" y="176" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P1S07 · pendiente (fase 2)</title></rect><rect class="aula" x="502" y="176" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P1S08 · pendiente (fase 2)</title></rect><rect class="aula" x="526" y="176" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P1S09 · pendiente (fase 2)</title></rect><rect class="aula" x="550" y="176" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P1S10 · pendiente (fase 2)</title></rect><rect class="aula" x="574" y="176" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P1S11 · pendiente (fase 2)</title></rect><rect class="aula" x="598" y="176" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P1S12 · pendiente (fase 2)</title></rect><rect class="aula" x="622" y="176" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P1S13 · pendiente (fase 2)</title></rect><rect class="aula" x="646" y="176" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P1S14 · pendiente (fase 2)</title></rect><rect class="aula" x="670" y="176" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P1S15 · pendiente (fase 2)</title></rect><rect class="aula" x="694" y="176" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P1S16 · pendiente (fase 2)</title></rect><rect class="aula" x="718" y="176" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P1S17 · pendiente (fase 2)</title></rect><text x="92" y="163" class="bl">E</text><text x="310" y="163" class="bl">S</text><text x="18" y="326" class="pl">Planta 0</text><rect x="84" y="298" width="658" height="46" rx="8" fill="#f3f9f9" stroke="#d7e3e3"/><rect class="aula" x="92" y="306" width="21" height="30" rx="4" fill="#F5A604"><title>P0E01</title></rect><rect class="aula" x="116" y="306" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P0E03 · pendiente (fase 2)</title></rect><rect class="aula" x="310" y="306" width="21" height="30" rx="4" fill="#F5A604"><title>P0S01</title></rect><rect class="aula" x="334" y="306" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P0S02 · pendiente (fase 2)</title></rect><rect class="aula" x="358" y="306" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P0S03 · pendiente (fase 2)</title></rect><rect class="aula" x="382" y="306" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P0S04 · pendiente (fase 2)</title></rect><rect class="aula" x="406" y="306" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P0S05 · pendiente (fase 2)</title></rect><rect class="aula" x="430" y="306" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P0S06 · pendiente (fase 2)</title></rect><rect class="aula" x="454" y="306" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P0S07 · pendiente (fase 2)</title></rect><rect class="aula" x="478" y="306" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P0S08 · pendiente (fase 2)</title></rect><rect class="aula" x="502" y="306" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P0S09 · pendiente (fase 2)</title></rect><rect class="aula" x="526" y="306" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P0S10 · pendiente (fase 2)</title></rect><rect class="aula" x="550" y="306" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P0S11 · pendiente (fase 2)</title></rect><rect class="aula" x="574" y="306" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P0S12 · pendiente (fase 2)</title></rect><rect class="aula" x="598" y="306" width="21" height="30" rx="4" fill="#dfe6e6" opacity=".9"><title>P0S13 · pendiente (fase 2)</title></rect><text x="92" y="293" class="bl">E</text><text x="310" y="293" class="bl">S</text><line x1="94" y1="82" x2="183" y2="82" stroke="#2FA8DF" stroke-width="4" stroke-linecap="round"/><line x1="94" y1="212" x2="183" y2="212" stroke="#2FA8DF" stroke-width="4" stroke-linecap="round"/><line x1="312" y1="212" x2="473" y2="212" stroke="#F5A604" stroke-width="4" stroke-linecap="round"/><line x1="94" y1="342" x2="111" y2="342" stroke="#F5A604" stroke-width="4" stroke-linecap="round"/><line x1="312" y1="342" x2="329" y2="342" stroke="#F5A604" stroke-width="4" stroke-linecap="round"/><line x1="312" y1="82" x2="497" y2="82" stroke="#008080" stroke-width="4" stroke-linecap="round"/><line x1="504" y1="82" x2="713" y2="82" stroke="#8AB833" stroke-width="4" stroke-linecap="round"/><path d="M94 82 H78 V212 H94" fill="none" stroke="#2FA8DF" stroke-width="4" stroke-linejoin="round"/><path d="M312 212 H297 V342 H329" fill="none" stroke="#F5A604" stroke-width="4" stroke-linejoin="round"/><path d="M297 342 H94" fill="none" stroke="#F5A604" stroke-width="4" stroke-linejoin="round"/><path id="ip_l1" d="M102.5 212 V246 H742" fill="none" stroke="#2FA8DF" stroke-width="2" stroke-dasharray="5 5" opacity=".9"/><circle r="4" fill="#2FA8DF"><animateMotion dur="3.6s" begin="-0.1s" repeatCount="indefinite"><mpath href="#ip_l1"/></animateMotion></circle><circle r="4" fill="#2FA8DF"><animateMotion dur="3.6s" begin="-1.3s" repeatCount="indefinite"><mpath href="#ip_l1"/></animateMotion></circle><circle r="4" fill="#2FA8DF"><animateMotion dur="3.6s" begin="-2.5s" repeatCount="indefinite"><mpath href="#ip_l1"/></animateMotion></circle><g transform="translate(102.5,212)"><circle r="11" fill="#fff" stroke="#2FA8DF" stroke-width="3"/><circle r="4.5" fill="#2FA8DF"/></g><path id="ip_l2" d="M320.5 212 V258 H742" fill="none" stroke="#F5A604" stroke-width="2" stroke-dasharray="5 5" opacity=".9"/><circle r="4" fill="#F5A604"><animateMotion dur="3.6s" begin="-0.1s" repeatCount="indefinite"><mpath href="#ip_l2"/></animateMotion></circle><circle r="4" fill="#F5A604"><animateMotion dur="3.6s" begin="-1.3s" repeatCount="indefinite"><mpath href="#ip_l2"/></animateMotion></circle><circle r="4" fill="#F5A604"><animateMotion dur="3.6s" begin="-2.5s" repeatCount="indefinite"><mpath href="#ip_l2"/></animateMotion></circle><g transform="translate(320.5,212)"><circle r="11" fill="#fff" stroke="#F5A604" stroke-width="3"/><circle r="4.5" fill="#F5A604"/></g><path id="ip_l3" d="M320.5 82 V116 H742" fill="none" stroke="#008080" stroke-width="2" stroke-dasharray="5 5" opacity=".9"/><circle r="4" fill="#008080"><animateMotion dur="3.6s" begin="-0.1s" repeatCount="indefinite"><mpath href="#ip_l3"/></animateMotion></circle><circle r="4" fill="#008080"><animateMotion dur="3.6s" begin="-1.3s" repeatCount="indefinite"><mpath href="#ip_l3"/></animateMotion></circle><circle r="4" fill="#008080"><animateMotion dur="3.6s" begin="-2.5s" repeatCount="indefinite"><mpath href="#ip_l3"/></animateMotion></circle><g transform="translate(320.5,82)"><circle r="11" fill="#fff" stroke="#008080" stroke-width="3"/><circle r="4.5" fill="#008080"/></g><path id="ip_l4" d="M512.5 82 V128 H742" fill="none" stroke="#8AB833" stroke-width="2" stroke-dasharray="5 5" opacity=".9"/><circle r="4" fill="#8AB833"><animateMotion dur="3.6s" begin="-0.1s" repeatCount="indefinite"><mpath href="#ip_l4"/></animateMotion></circle><circle r="4" fill="#8AB833"><animateMotion dur="3.6s" begin="-1.3s" repeatCount="indefinite"><mpath href="#ip_l4"/></animateMotion></circle><circle r="4" fill="#8AB833"><animateMotion dur="3.6s" begin="-2.5s" repeatCount="indefinite"><mpath href="#ip_l4"/></animateMotion></circle><g transform="translate(512.5,82)"><circle r="11" fill="#fff" stroke="#8AB833" stroke-width="3"/><circle r="4.5" fill="#8AB833"/></g><rect x="742" y="70" width="10" height="216" rx="5" fill="#1e2a2e"/><text x="747" y="300" text-anchor="middle" class="net">Red IP</text><text x="747" y="316" text-anchor="middle" class="net2">del centro</text><path id="ip_up" d="M752 120 H798" stroke="#1e2a2e" stroke-width="2.4" fill="none"/><g transform="translate(798,60)"><rect width="150" height="120" rx="12" fill="#008080"/><text x="75" y="30" text-anchor="middle" class="pt">MQTT</text><line x1="18" y1="42" x2="132" y2="42" stroke="#ffffff55"/><text x="75" y="66" text-anchor="middle" class="pt2">Plataforma</text><text x="75" y="86" text-anchor="middle" class="pt2">captia.ai</text><text x="75" y="106" text-anchor="middle" class="pt3">datos · paneles · control</text></g><g transform="translate(798,206)"><rect width="150" height="70" rx="12" fill="#fff" stroke="#008080" stroke-width="2"/><text x="75" y="30" text-anchor="middle" class="pt4">Alumnado</text><text x="75" y="52" text-anchor="middle" class="pt5">modelos de IA</text></g><path d="M873 180 V206" stroke="#008080" stroke-width="2.4" stroke-dasharray="4 4" fill="none"/><rect x="92" y="378" width="16" height="16" rx="3" fill="#2FA8DF"/><text x="114" y="391" class="lg">Línea 1</text><rect x="204" y="378" width="16" height="16" rx="3" fill="#F5A604"/><text x="226" y="391" class="lg">Línea 2</text><rect x="316" y="378" width="16" height="16" rx="3" fill="#008080"/><text x="338" y="391" class="lg">Línea 3</text><rect x="428" y="378" width="16" height="16" rx="3" fill="#8AB833"/><text x="450" y="391" class="lg">Línea 4</text><rect x="540" y="378" width="16" height="16" rx="3" fill="#dfe6e6"/><text x="562" y="391" class="lg">Pendiente (fase 2)</text><rect x="702" y="378" width="16" height="16" rx="3" fill="#fff" stroke="#1e2a2e" stroke-width="2.4"/><text x="724" y="391" class="lg">Cabecera</text></svg>
+    </div>
+    <div class="grid3 fade d2" style="gap:14px;margin-top:8px">
+      <div class="card soft" style="padding:12px 16px"><p style="font-size:17px"><b style="color:var(--teal)">34 aulas · 4 líneas · 3 plantas</b><br><span class="muted">cada línea es un bus con su cabecera</span></p></div>
+      <div class="card soft" style="padding:12px 16px"><p style="font-size:17px"><b style="color:var(--teal)">Cabecera:</b> E56 + F460 + MH201<br><span class="muted">alimenta, gestiona y publica por IP</span></p></div>
+      <div class="card soft" style="padding:12px 16px"><p style="font-size:17px"><b style="color:var(--teal)">En gris:</b> aulas pendientes<br><span class="muted">candidatas a la ampliación (fase 2)</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · PLATAFORMA -->
+<section class="slide std" data-k="PLATAFORMA WEB · <b>EDGAR</b>" data-notas="Donde el centro vive el dato: paneles por aula, alarmas y automatizaciones registradas. Vídeo de 1 min: SCADA de la planta, detalle de un aula, dashboards, automatizaciones y variables (sin sonido).
+Fin de la 1.ª parte: paso a José Ramón (la traza del dato).">
+  <h2>Plataforma web CENTINELA</h2>
+  <div class="body" style="top:108px">
+    <div class="vid-wrap fade d1" style="flex:1">
+      <video id="v-plataforma" poster="media/poster_plataforma.jpg" muted playsinline preload="auto" controls><source src="media/Plataforma.mp4" type="video/mp4"><source src="media/Plataforma.webm" type="video/webm"></video>
+    </div>
+    <div class="fade d2" style="display:grid;grid-template-columns:1.1fr 1fr 1fr 1.3fr;gap:10px;margin-top:10px;align-items:center">
+      <p class="muted" style="font-size:14px;line-height:1.3">Donde el centro vive el dato día a día: <b style="color:var(--teal)">captia.ai</b></p>
+      <div class="card fila" style="padding:7px 12px;gap:10px"><span class="ico sm" style="width:30px;height:30px"><img src="media/i_paneles.png" alt="" style="width:16px;height:16px"></span><p style="font-size:14px;line-height:1.25"><b>Paneles en tiempo real</b><br><span class="muted">confort, aire, consumo</span></p></div>
+      <div class="card fila" style="padding:7px 12px;gap:10px"><span class="ico sm nar" style="width:30px;height:30px"><img src="media/i_alarma.png" alt="" style="width:16px;height:16px"></span><p style="font-size:14px;line-height:1.25"><b>Alarmas</b><br><span class="muted">confort o energía</span></p></div>
+      <div class="card fila" style="padding:7px 12px;gap:10px"><span class="ico sm azu" style="width:30px;height:30px"><img src="media/i_act.png" alt="" style="width:16px;height:16px"></span><p style="font-size:14px;line-height:1.25"><b>Automatizaciones y consignas</b><br><span class="muted">controladas y registradas</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · TRAZA DEL DATO -->
+<section class="slide std" data-k="ARQUITECTURA · 1/2 · <b>José Ramón</b>" data-notas="Recorrido del dato en cinco pasos estándar. Fila de etiquetas: la primera es lo que mide el aula; la última, lo que obtiene el centro; las tres centrales son el detalle técnico real (esquema de CAPTIA, el mismo que usa el kit). No leerlas: señalar el topic y decir «el propio nombre del mensaje ya dice de qué aula y qué variable es». Guion detallado: guion_JoseRa/11_traza_del_dato.md">
+  <h2>La traza del dato: del aula a la pantalla</h2>
+  <div class="body">
+    <div class="mid"><div class="traza" style="margin-top:0">
+      <div class="paso fade d1"><div class="n">1</div><div class="ico"><img src="media/i_sensor.png" alt=""></div><b>Sensor del aula</b><span>mide en continuo</span></div>
+      <div class="flecha fade d1">›</div>
+      <div class="paso fade d2"><div class="n">2</div><div class="ico nar"><img src="media/i_mqtt.png" alt=""></div><b>MQTT</b><span>envía cada medida</span></div>
+      <div class="flecha fade d2">›</div>
+      <div class="paso fade d3"><div class="n">3</div><div class="ico azu"><img src="media/i_telegraf.png" alt=""></div><b>Telegraf</b><span>recoge y captura</span></div>
+      <div class="flecha fade d3">›</div>
+      <div class="paso fade d4"><div class="n">4</div><div class="ico"><img src="media/i_db.png" alt=""></div><b>InfluxDB</b><span>histórico de datos</span></div>
+      <div class="flecha fade d4">›</div>
+      <div class="paso fade d5"><div class="n">5</div><div class="ico nar"><img src="media/i_plat.png" alt=""></div><b>Plataforma</b><span>captia.ai / Grafana</span></div>
+    </div>
+<style>.ej{display:flex;margin-top:10px}.ej>div{flex:1 1 0;display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-content:flex-start}.ej>i{width:30px;flex:none}.ej span{font-size:13px;border-radius:999px;padding:3px 9px;line-height:1.25}.ej .t span{background:var(--teal-l);color:var(--teal-d)}.ej .n span{background:#fdebc4;color:#7a5200}.ej .a span{background:#d9eef9;color:#1b6a92}.ej code{font:12px Consolas,"Courier New",monospace}</style>
+    <div class="ej">
+      <div class="t fade d1"><span>Ocupación</span><span>CO₂</span><span>Temperatura</span><span>Humedad</span><span>Ruido</span><span>Luminosidad</span><span>Consumo eléctrico</span></div>
+      <i></i>
+      <div class="n fade d2"><span><code>captia/…/AULA01/telemetry/co2</code></span><span><code>{"value": 712}</code></span><span>un mensaje por medida</span><span><code>QoS 1</code></span></div>
+      <i></i>
+      <div class="a fade d3"><span><code>mqtt_consumer</code></span><span>topic → 5 etiquetas</span><span>continua o cambio de estado</span><span><code>outputs.influxdb_v2</code></span></div>
+      <i></i>
+      <div class="t fade d4"><span><code>captia_point</code></span><span>tags: centro, aula, variable</span><span>field: <code>value</code></span><span>raw → 1 min → 15 min → 1 h</span></div>
+      <i></i>
+      <div class="n fade d5"><span>paneles por aula</span><span>histórico y tendencias</span><span>alertas CO₂ > 1000</span><span>exportar CSV</span><span>datasets para IA</span></div>
+    </div></div>
+    <div class="banda fade d6">Una cadena estándar y ordenada y, precisamente por estar estandarizada, reproducible en cualquier centro.</div>
+  </div>
+</section>
+
+<!-- 11 · DOS MUNDOS -->
+<section class="slide std" data-k="ARQUITECTURA · 2/2 · <b>José Ramón</b>" data-notas="Dos mundos separados por un canal controlado. En azul, el edificio y CAPTIA (producción); en verde, el mundo educativo (datasets, Codabench, MLOps). Solo los modelos aprobados influyen en la operación del centro. Puente: «Ese canal controlado es justo lo que estrenamos este curso con la formación MLOps; antes, os cuento cómo arrancamos el curso pasado, cuando aún no había datos».">
+  <h2>Dos mundos conectados</h2>
+  <div class="body" style="flex-direction:row;gap:24px">
+    <div style="width:330px;display:flex;flex-direction:column;gap:10px;justify-content:center">
+      <div class="card fade d1" style="background:#d8e1f2;border:2px solid #7f9bd3"><div class="fila"><span class="ico sm" style="background:#4a6fb5"><img src="media/i_edificio.png" alt=""></span><h3>Mundo del edificio y CAPTIA</h3></div><p style="font-size:17px;margin-top:6px;color:#2f3f5e">Sensores → datos → plataforma CAPTIA de operación del centro.</p></div>
+      <div class="fade d2" style="text-align:center"><span class="ico sm nar" style="margin:0 auto"><img src="media/i_canal.png" alt="" style="transform:rotate(90deg)"></span><p class="muted" style="font-size:14px">canal controlado</p></div>
+      <div class="card fade d3" style="background:#e2ebd8;border:2px solid #9dbb7f"><div class="fila"><span class="ico sm" style="background:#6a9a3e"><img src="media/i_edu.png" alt=""></span><h3>Mundo educativo</h3></div><p style="font-size:17px;margin-top:6px;color:#3b4d2a">El alumnado trabaja con esos datos para entrenar modelos.</p></div>
+    </div>
+    <div class="fade d2" style="flex:1;display:flex;flex-direction:column;min-height:0">
+      <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:10px"><img src="media/arquitectura.png" alt="Arquitectura de extremo a extremo" style="max-width:100%;max-height:100%"></div>
+      <div class="banda" style="margin-top:12px;font-size:17px">Solo los modelos aprobados influyen en la operación → experimentar con responsabilidad real, sin riesgo para el centro.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · RETO DEL DATO -->
+<section class="slide std" data-k="CURSO 2025-26 · EL RETO DEL DATO · <b>José Ramón</b>" data-notas="Curso 2025-26. Los modelos necesitan historia; los sensores acaban de llegar. ¿Cómo empezar el primer día?">
+  <h2>El reto del dato: el punto de partida</h2>
+  <div class="body" style="align-items:center;justify-content:center">
+    <span class="ico nar fade d1" style="width:86px;height:86px;margin-top:10px"><img src="media/i_reloj.png" alt="" style="width:44px;height:44px"></span>
+    <div class="grid2" style="width:100%;margin-top:30px">
+      <div class="card soft fade d2 fila" style="padding:26px"><span class="ico"><img src="media/i_sens2.png" alt=""></span><p style="font-size:22px"><b>Los sensores acaban de instalarse</b></p></div>
+      <div class="card soft fade d3 fila" style="padding:26px"><span class="ico azu"><img src="media/i_hist.png" alt=""></span><p style="font-size:22px"><b>Los modelos necesitan meses de historia para aprender</b></p></div>
+    </div>
+    <p class="fade d4" style="font-size:26px;margin-top:40px;text-align:center">¿Cómo trabaja el alumnado desde el primer día?<br><span style="color:var(--teal)">Con dos vías complementarias y equivalentes.</span></p>
+  </div>
+</section>
+
+<!-- 14 · DOS VÍAS -->
+<section class="slide std" data-k="CURSO 2025-26 · EL RETO DEL DATO · <b>José Ramón</b>" data-notas="Curso 2025-26. Vía A, datasets públicos (BDG2, UCI, LBNL FDD, ERA5…; el detalle por caso está en el kit, carpeta casos-de-uso-reutilizables); vía B, generador sintético de CAPTIA (público en GitHub).">
+  <h2>Dos vías complementarias</h2>
+  <div class="body">
+    <div class="mid"><div class="grid2">
+      <div class="card fade d1" style="display:flex;gap:16px;padding:28px"><div><div class="fila"><span class="ico"><img src="media/i_dataset.png" alt=""></span><h3>Vía A · Datasets públicos</h3></div><p class="muted" style="font-size:20px;margin-top:14px">Conjuntos de datos reales de otros edificios y aulas, con variables parecidas a las de CENTINELA. Permiten entrenar y validar modelos ya. Qué dataset usa cada caso:<br><a href="https://github.com/JoseRamonProfesor/centinela-ies-simarro/tree/main/casos-de-uso-reutilizables" style="font-size:15px">github.com/JoseRamonProfesor/centinela-ies-simarro → casos-de-uso-reutilizables</a></p></div>
+        <img class="qr" src="media/qr_datasets.png" alt="QR a los datasets públicos por caso de uso" style="width:150px;height:150px;align-self:center"></div>
+      <div class="card fade d2" style="display:flex;gap:16px;padding:28px"><div><div class="fila"><span class="ico nar"><img src="media/i_sintetico.png" alt=""></span><h3>Vía B · Generador sintético</h3></div><p class="muted" style="font-size:20px;margin-top:14px">Imita el funcionamiento real del edificio y reproduce el mismo recorrido del dato. Repositorio público en GitHub:<br><a href="https://github.com/captia-technology/captia-synthetic-data-bms" style="font-size:15px">github.com/captia-technology/captia-synthetic-data-bms</a></p></div>
+        <img class="qr" src="media/qr_sintetico.png" alt="QR del repositorio" style="width:150px;height:150px;align-self:center"></div>
+    </div></div>
+    <div class="banda fade d3">Las dos permiten arrancar sin esperar, y lo construido sirve luego con los datos reales del edificio.</div>
+  </div>
+</section>
+
+<!-- 15 · CASOS DE USO -->
+<section class="slide std" data-k="CURSO 2025-26 · KIT REPLICABLE · 1/3 · <b>José Ramón</b>" data-notas="Seis casos de uso que el alumnado puede abordar por cualquiera de las dos vías.">
+  <h2>Casos de uso con tu alumnado</h2>
+  <div class="body">
+    <div class="mid"><div class="grid3" style="gap:20px">
+      <div class="card caso fade d1"><span class="ico nar"><img src="media/i_energia.png" alt=""></span><div><b>Predicción de consumo</b><span>eléctrico a 24 h</span></div></div>
+      <div class="card caso fade d1"><span class="ico"><img src="media/i_multi.png" alt=""></span><div><b>Calidad de aire</b><span>confort y ocupación</span></div></div>
+      <div class="card caso fade d2"><span class="ico azu"><img src="media/i_anom.png" alt=""></span><div><b>Anomalías</b><span>en climatización</span></div></div>
+      <div class="card caso fade d2"><span class="ico azu"><img src="media/i_meteo.png" alt=""></span><div><b>Meteorología</b><span>y generación solar</span></div></div>
+      <div class="card caso fade d3"><span class="ico"><img src="media/i_chat.png" alt=""></span><div><b>Asistente conversacional</b><span>del edificio</span></div></div>
+      <div class="card caso fade d3"><span class="ico nar"><img src="media/i_avanz.png" alt=""></span><div><b>Avanzado</b><span>soporte, gran escala, visión</span></div></div>
+    </div></div>
+    <div class="banda fade d4">Todos abordables por cualquiera de las dos vías y diseñados para reutilizarse con los datos reales.</div>
+  </div>
+</section>
+
+<!-- 16 · VÍDEOS ALUMNADO -->
+<section class="slide std" data-k="CURSO 2025-26 · KIT REPLICABLE · 2/3 · <b>José Ramón</b>" data-notas="Curso 2025-26. Cada equipo defiende su proyecto con un vídeo divulgativo. A la derecha, la lista completa (no se reproduce ningún vídeo). Si hay que destacar uno: el H, el asistente que en la defensa llamó en directo al modelo de otro equipo. QR a la lista.">
+  <h2>Los vídeos del alumnado</h2>
+  <div class="body" style="flex-direction:row;gap:26px">
+    <div style="width:400px;display:flex;flex-direction:column;gap:18px;justify-content:center">
+      <div class="fila fade d1"><span class="ico" style="background:#e02b2b;width:64px;height:64px"><img src="media/i_yt.png" alt="" style="width:32px;height:32px"></span><p style="font-size:21px">Cada equipo defiende su proyecto con un <b>vídeo divulgativo</b> para público no técnico.</p></div>
+      <div class="card soft fade d2" style="padding:18px 20px"><h3>Lista de reproducción completa</h3><p class="muted" style="font-size:17px">Proyectos presentados por el alumnado del curso 2025-2026</p></div>
+      <div class="fade d3" style="display:flex;align-items:center;gap:16px">
+        <a href="https://www.youtube.com/playlist?list=PLBpxYI9K1yOJ6ReU5TXAq5S0gi65KkYMo" target="_blank" rel="noopener" style="flex:none"><img class="qr" src="media/qr_playlist.png" alt="QR a la lista de YouTube" style="width:140px;height:140px"></a>
+        <div><p style="font-size:18px;font-weight:700;color:var(--teal)">Lista de YouTube</p><p class="muted" style="font-size:13px;word-break:break-all">youtube.com/playlist?list=PLBpxYI9K1yOJ6ReU5TXAq5S0gi65KkYMo</p></div>
+      </div>
+    </div>
+    <div class="fade d2" style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center">
+      <div class="yt-lista">
+        <div class="yt-cab"><span class="ico" style="background:#e02b2b;width:30px;height:30px"><img src="media/i_yt.png" alt="" style="width:16px;height:16px"></span><b>IES Simarro · Especialización IA &amp; Big Data — Trabajos del alumnado</b><span>8 vídeos</span></div>
+        <div class="yt-grid">
+          <a href="https://youtu.be/bzYorMz1oQs" target="_blank" rel="noopener"><img src="media/yt/bzYorMz1oQs.jpg" alt=""><span><b>A</b> Pipeline IoT del edificio</span></a>
+          <a href="https://youtu.be/isyXMVXwPLU" target="_blank" rel="noopener"><img src="media/yt/isyXMVXwPLU.jpg" alt=""><span><b>B</b> Predicción del consumo</span></a>
+          <a href="https://youtu.be/eJwcpEyGr3Y" target="_blank" rel="noopener"><img src="media/yt/eJwcpEyGr3Y.jpg" alt=""><span><b>C</b> Diagnóstico predictivo</span></a>
+          <a href="https://youtu.be/_a9JRYMn-iQ" target="_blank" rel="noopener"><img src="media/yt/_a9JRYMn-iQ.jpg" alt=""><span><b>E</b> Generación solar y consumo</span></a>
+          <a href="https://youtu.be/T3azAEGzXfo" target="_blank" rel="noopener"><img src="media/yt/T3azAEGzXfo.jpg" alt=""><span><b>H</b> Chatbot + RAG + agentes</span></a>
+          <a href="https://youtu.be/OjgXd9dRkXg" target="_blank" rel="noopener"><img src="media/yt/OjgXd9dRkXg.jpg" alt=""><span><b>I</b> Spark vs. pandas</span></a>
+          <a href="https://youtu.be/YydVsHhgbZ4" target="_blank" rel="noopener"><img src="media/yt/YydVsHhgbZ4.jpg" alt=""><span><b>J</b> Tráfico con visión artificial</span></a>
+          <a href="https://youtu.be/hkjsNaMlWDA" target="_blank" rel="noopener"><img src="media/yt/hkjsNaMlWDA.jpg" alt=""><span><b>F·D·QA</b> MLOps, aire y QA con agentes</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 · LLÉVATELO -->
+<section class="slide std" data-k="CURSO 2025-26 · KIT REPLICABLE · 3/3 · <b>José Ramón</b>" data-notas="Todo lo necesario para replicarlo, en un único enlace.">
+  <h2>Llévatelo a tu centro</h2>
+  <div class="body">
+    <div class="mid"><div class="grid2" style="gap:20px">
+      <div class="card caso fade d1"><span class="ico"><img src="media/i_doc.png" alt=""></span><div><b>Enunciados del proyecto</b><span>y guías para el alumnado</span></div></div>
+      <div class="card caso fade d1"><span class="ico nar"><img src="media/i_arq.png" alt=""></span><div><b>Arquitectura de referencia</b><span>y guía de organización de datos</span></div></div>
+      <div class="card caso fade d2"><span class="ico azu"><img src="media/i_oss.png" alt=""></span><div><b>Stack 100 % open source</b><span>mismas herramientas, sin licencias</span></div></div>
+      <div class="card caso fade d2"><span class="ico"><img src="media/i_sintetico.png" alt=""></span><div><b>Generador sintético</b><span>como punto de partida</span></div></div>
+    </div></div>
+    <div class="fade d3" style="display:flex;align-items:center;gap:24px">
+      <div class="banda" style="flex:1;margin:0">Todo en un único enlace: Kit de reutilización CENTINELA en GitHub</div>
+      <div style="display:flex;align-items:center;gap:14px"><a href="https://github.com/JoseRamonProfesor/centinela-ies-simarro" target="_blank" rel="noopener" style="flex:none"><img class="qr" src="media/qr_kit.png" alt="QR al kit de reutilización"></a><div><p style="font-size:18px;font-weight:700;color:var(--teal)">Kit de reutilización</p><p class="muted" style="font-size:14px;word-break:break-all">github.com/JoseRamonProfesor/centinela-ies-simarro</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ML · FORMACIÓN MLOPS -->
+<section class="slide std" data-k="CURSO 2026-27 · FORMACIÓN MLOPS · <b>José Ramón</b>" data-notas="La formación MLOps: el alumnado toma datasets reales del edificio desde la plataforma (aulas, variables y periodo), compite en un reto de Codabench con ranking y entrega su modelo (función de predicción y pesos). El profesorado publica los mejores en la plataforma como contenedor; una automatización de CAPTIA los conecta y el aula pasa a modo IA, siempre supervisada. Así se comprueba en el aula real cómo funciona la plataforma con la IA del alumnado. Curso 2026-27: es lo que ya se puede hacer porque la instalación está completa y funciona.">
+  <h2>Formación MLOps: del dato real al aula</h2>
+  <div class="body" style="top:112px">
+    <div class="fade d1" style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 1120 430" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ciclo MLOps: datos reales del aula, dataset, reto en Codabench, mejores modelos, publicación en la plataforma y aula en modo IA"><style>.ml-t{font:700 21px Calibri,Carlito,"Segoe UI",sans-serif;fill:#1e2a2e}.ml-s{font:15px Calibri,Carlito,"Segoe UI",sans-serif;fill:#5d6b70}.ml-n{font:700 14px Calibri,Carlito,"Segoe UI",sans-serif;fill:#1e2a2e}.ml-c{font:700 30px Calibri,Carlito,"Segoe UI",sans-serif;fill:#008080}.ml-c2{font:17px Calibri,Carlito,"Segoe UI",sans-serif;fill:#5d6b70}.ml-flujo{animation:mlf 1.2s linear infinite}@keyframes mlf{to{stroke-dashoffset:-30}}.ml-halo{transform-box:fill-box;transform-origin:center;opacity:0;animation:mlh 12.0s linear infinite}@keyframes mlh{0%{opacity:.55;transform:scale(1)}8%{opacity:.35;transform:scale(1.35)}16%,100%{opacity:0;transform:scale(1)}}.ml-pasa{animation:mlp 3s ease-in-out infinite}@keyframes mlp{0%,30%{transform:translateX(0);opacity:1}70%,100%{transform:translateX(18px);opacity:1}}.ml-cae{animation:mlc 3s ease-in-out infinite}@keyframes mlc{0%,30%{opacity:1;transform:translateY(0)}70%,100%{opacity:.15;transform:translateY(10px)}}</style><path id="mlLoop" d="M170 92 H950 A60 60 0 0 1 1010 152 V262 A60 60 0 0 1 950 322 H170 A60 60 0 0 1 110 262 V152 A60 60 0 0 1 170 92 Z" fill="none" stroke="#d7e3e3" stroke-width="10" stroke-linecap="round"/><path d="M170 92 H950 A60 60 0 0 1 1010 152 V262 A60 60 0 0 1 950 322 H170 A60 60 0 0 1 110 262 V152 A60 60 0 0 1 170 92 Z" fill="none" stroke="#008080" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round" class="ml-flujo"/><path d="M-7 -8 L5 0 L-7 8" transform="translate(335,92) rotate(0)" fill="none" stroke="#008080" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-7 -8 L5 0 L-7 8" transform="translate(785,92) rotate(0)" fill="none" stroke="#008080" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-7 -8 L5 0 L-7 8" transform="translate(1010,207.0) rotate(90)" fill="none" stroke="#008080" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-7 -8 L5 0 L-7 8" transform="translate(785,322) rotate(180)" fill="none" stroke="#008080" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-7 -8 L5 0 L-7 8" transform="translate(335,322) rotate(180)" fill="none" stroke="#008080" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-7 -8 L5 0 L-7 8" transform="translate(110,207.0) rotate(270)" fill="none" stroke="#008080" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g><circle r="11" fill="#F5A604" opacity=".25"><animateMotion dur="12.0s" repeatCount="indefinite" rotate="auto"><mpath href="#mlLoop"/></animateMotion></circle><circle r="6.5" fill="#F5A604" stroke="#fff" stroke-width="2"><animateMotion dur="12.0s" repeatCount="indefinite"><mpath href="#mlLoop"/></animateMotion></circle></g><g class="ml-pasa" style="animation-delay:0.00s"><rect x="725" y="182.0" width="26" height="18" rx="4" fill="#F5A604"/><text x="738" y="195.0" text-anchor="middle" style="font:700 10px Calibri,Carlito,sans-serif;fill:#fff">M1</text></g><g class="ml-cae" style="animation-delay:0.25s"><rect x="763" y="182.0" width="26" height="18" rx="4" fill="#c9d3d3"/><text x="776" y="195.0" text-anchor="middle" style="font:700 10px Calibri,Carlito,sans-serif;fill:#fff">M2</text></g><g class="ml-pasa" style="animation-delay:0.50s"><rect x="801" y="182.0" width="26" height="18" rx="4" fill="#F5A604"/><text x="814" y="195.0" text-anchor="middle" style="font:700 10px Calibri,Carlito,sans-serif;fill:#fff">M3</text></g><g class="ml-cae" style="animation-delay:0.75s"><rect x="725" y="212.0" width="26" height="18" rx="4" fill="#c9d3d3"/><text x="738" y="225.0" text-anchor="middle" style="font:700 10px Calibri,Carlito,sans-serif;fill:#fff">M4</text></g><g class="ml-cae" style="animation-delay:1.00s"><rect x="763" y="212.0" width="26" height="18" rx="4" fill="#c9d3d3"/><text x="776" y="225.0" text-anchor="middle" style="font:700 10px Calibri,Carlito,sans-serif;fill:#fff">M5</text></g><g class="ml-pasa" style="animation-delay:1.25s"><rect x="801" y="212.0" width="26" height="18" rx="4" fill="#F5A604"/><text x="814" y="225.0" text-anchor="middle" style="font:700 10px Calibri,Carlito,sans-serif;fill:#fff">M6</text></g><text x="780" y="253.0" text-anchor="middle" class="ml-s">modelos del alumnado</text><path d="M848 207.0 H900" stroke="#F5A604" stroke-width="3" stroke-dasharray="4 5" fill="none" class="ml-flujo"/><g transform="translate(180,92)"><circle r="44" fill="#008080" opacity=".18" class="ml-halo" style="animation-delay:0.0s"/><circle r="32" fill="#008080" stroke="#fff" stroke-width="4"/><path d="M-12 -2 a17 17 0 0 1 24 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-6 4 a9 9 0 0 1 12 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cy="10" r="3" fill="#fff"/><circle cx="25" cy="-25" r="12" fill="#fff" stroke="#008080" stroke-width="2.5"/><text x="25" y="-20" text-anchor="middle" class="ml-n">1</text></g><text x="180" y="26" text-anchor="middle" class="ml-t">Aula real</text><text x="180" y="48" text-anchor="middle" class="ml-s">sensores del edificio</text><g transform="translate(560,92)"><circle r="44" fill="#2FA8DF" opacity=".18" class="ml-halo" style="animation-delay:2.0s"/><circle r="32" fill="#2FA8DF" stroke="#fff" stroke-width="4"/><ellipse cy="-9" rx="12" ry="5" fill="#fff"/><path d="M-12 -9 V9 a12 5 0 0 0 24 0 V-9" fill="none" stroke="#fff" stroke-width="3"/><path d="M-12 0 a12 5 0 0 0 24 0" fill="none" stroke="#fff" stroke-width="3"/><circle cx="25" cy="-25" r="12" fill="#fff" stroke="#2FA8DF" stroke-width="2.5"/><text x="25" y="-20" text-anchor="middle" class="ml-n">2</text></g><text x="560" y="26" text-anchor="middle" class="ml-t">Dataset real</text><text x="560" y="48" text-anchor="middle" class="ml-s">aulas, variables y periodo</text><g transform="translate(940,92)"><circle r="44" fill="#F5A604" opacity=".18" class="ml-halo" style="animation-delay:4.0s"/><circle r="32" fill="#F5A604" stroke="#fff" stroke-width="4"/><path d="M-9 -12 h18 v6 a9 9 0 0 1 -18 0z" fill="#fff"/><rect x="-2" y="2" width="4" height="7" fill="#fff"/><rect x="-8" y="9" width="16" height="4" rx="1" fill="#fff"/><circle cx="25" cy="-25" r="12" fill="#fff" stroke="#F5A604" stroke-width="2.5"/><text x="25" y="-20" text-anchor="middle" class="ml-n">3</text></g><text x="940" y="26" text-anchor="middle" class="ml-t">Reto en Codabench</text><text x="940" y="48" text-anchor="middle" class="ml-s">el alumnado entrena</text><g transform="translate(940,322)"><circle r="44" fill="#F5A604" opacity=".18" class="ml-halo" style="animation-delay:6.0s"/><circle r="32" fill="#F5A604" stroke="#fff" stroke-width="4"/><rect x="-5" y="-8" width="10" height="20" fill="#fff"/><rect x="-15" y="-1" width="9" height="13" fill="#fff" opacity=".85"/><rect x="6" y="3" width="9" height="9" fill="#fff" opacity=".7"/><circle cx="25" cy="-25" r="12" fill="#fff" stroke="#F5A604" stroke-width="2.5"/><text x="25" y="-20" text-anchor="middle" class="ml-n">4</text></g><text x="940" y="382" text-anchor="middle" class="ml-t">Los mejores</text><text x="940" y="404" text-anchor="middle" class="ml-s">ranking de modelos</text><g transform="translate(560,322)"><circle r="44" fill="#6a9a3e" opacity=".18" class="ml-halo" style="animation-delay:8.0s"/><circle r="32" fill="#6a9a3e" stroke="#fff" stroke-width="4"/><path d="M-12 8 a7 7 0 0 1 0 -14 a10 10 0 0 1 19 -2 a7 7 0 0 1 5 16z" fill="#fff"/><path d="M0 6 V-4 M-4 0 L0 -4 L4 0" stroke="#6a9a3e" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="25" cy="-25" r="12" fill="#fff" stroke="#6a9a3e" stroke-width="2.5"/><text x="25" y="-20" text-anchor="middle" class="ml-n">5</text></g><text x="560" y="382" text-anchor="middle" class="ml-t">Publicación</text><text x="560" y="404" text-anchor="middle" class="ml-s">contenedor en la plataforma</text><g transform="translate(180,322)"><circle r="44" fill="#008080" opacity=".18" class="ml-halo" style="animation-delay:10.0s"/><circle r="32" fill="#008080" stroke="#fff" stroke-width="4"/><rect x="-11" y="-11" width="22" height="22" rx="4" fill="none" stroke="#fff" stroke-width="3"/><text y="5" text-anchor="middle" style="font:700 12px Calibri,Carlito,sans-serif;fill:#fff">IA</text><line x1="-5" y1="-15" x2="-5" y2="-11" stroke="#fff" stroke-width="2"/><line x1="-5" y1="11" x2="-5" y2="15" stroke="#fff" stroke-width="2"/><line x1="0" y1="-15" x2="0" y2="-11" stroke="#fff" stroke-width="2"/><line x1="0" y1="11" x2="0" y2="15" stroke="#fff" stroke-width="2"/><line x1="5" y1="-15" x2="5" y2="-11" stroke="#fff" stroke-width="2"/><line x1="5" y1="11" x2="5" y2="15" stroke="#fff" stroke-width="2"/><circle cx="25" cy="-25" r="12" fill="#fff" stroke="#008080" stroke-width="2.5"/><text x="25" y="-20" text-anchor="middle" class="ml-n">6</text></g><text x="180" y="382" text-anchor="middle" class="ml-t">Aula en modo IA</text><text x="180" y="404" text-anchor="middle" class="ml-s">el modelo decide, supervisado</text><text x="520.0" y="201.0" text-anchor="middle" class="ml-c">Ciclo MLOps</text><text x="520.0" y="229.0" text-anchor="middle" class="ml-c2">con datos reales del edificio</text></svg></div>
+    <div class="grid3 fade d3" style="gap:14px;margin-top:8px">
+      <div class="card soft" style="padding:12px 16px"><p style="font-size:17px"><b style="color:var(--teal)">Datos reales</b><br><span class="muted">el alumnado exporta datasets del propio edificio</span></p></div>
+      <div class="card soft" style="padding:12px 16px"><p style="font-size:17px"><b style="color:var(--naranja)">Compite y aprende</b><br><span class="muted">reto en Codabench con ranking de modelos</span></p></div>
+      <div class="card soft" style="padding:12px 16px"><p style="font-size:17px"><b style="color:#6a9a3e">Su IA, en el aula</b><br><span class="muted">los mejores se publican y el aula pasa a modo IA, supervisada</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- V2a · CENTINELA 2.0 (1/2) -->
+<section class="slide std" data-k="CENTINELA 2.0 · 1/2 · <b>José Ramón</b>" data-notas="Lo que viene: convocatoria 2026-27, propuesta en preparación (el despliegue se extendería hasta 2027). Primera mitad: el edificio. Medición inalámbrica de aulas actuales y espacios singulares; aula prototipo y formativa con temperatura de color regulable (DALI-2), porque hay estudios que relacionan esa temperatura con la concentración; e integración de la fotovoltaica y la estación meteorológica.">
+  <h2>CENTINELA 2.0: lo que viene · el edificio</h2>
+  <div class="body" style="flex-direction:row;gap:26px">
+    <div style="width:430px;display:flex;flex-direction:column;gap:12px;justify-content:center">
+      <p class="fade d1 muted" style="font-size:17px">Curso 2026-27 · <b style="color:var(--teal)">propuesta en preparación</b></p>
+      <div class="card fade d1" style="padding:14px 18px;display:flex;gap:14px;align-items:flex-start"><span class="ico sm "><img src="media/i_sensor.png" alt=""></span><div><h3 style="font-size:20px">Monitorización inalámbrica</h3><p class="muted" style="font-size:16.5px;line-height:1.35">Consumo de las aulas actuales y de los espacios singulares: cafetería, cocina, gimnasio…</p></div></div>
+      <div class="card fade d2" style="padding:14px 18px;display:flex;gap:14px;align-items:flex-start"><span class="ico sm azu"><img src="media/i_edu.png" alt=""></span><div><h3 style="font-size:20px">Aula prototipo y formativa</h3><p class="muted" style="font-size:16.5px;line-height:1.35">Ambiente, ocupación e iluminación con temperatura de color regulable (DALI-2) para favorecer la concentración.</p></div></div>
+      <div class="card fade d3" style="padding:14px 18px;display:flex;gap:14px;align-items:flex-start"><span class="ico sm nar"><img src="media/i_meteo.png" alt=""></span><div><h3 style="font-size:20px">Energía y clima</h3><p class="muted" style="font-size:16.5px;line-height:1.35">Producción fotovoltaica y estación meteorológica del centro, integradas en la plataforma.</p></div></div>
+    </div>
+    <div class="fade d2" style="flex:1;min-width:0;display:flex;align-items:center"><svg viewBox="0 0 620 440" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración: edificio con medidores inalámbricos, aula prototipo con iluminación regulable, placas fotovoltaicas y estación meteorológica">
+<style>
+.t{font:700 13px Calibri,Carlito,"Segoe UI",sans-serif;fill:#1e2a2e}
+.t2{font:12px Calibri,Carlito,"Segoe UI",sans-serif;fill:#5d6b70}
+.tw{font:700 12px Calibri,Carlito,"Segoe UI",sans-serif;fill:#fff}
+.onda{fill:none;stroke:#008080;stroke-width:2.4;stroke-linecap:round}
+</style>
+<defs>
+  <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f6fd"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+  <linearGradient id="kelvin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB347"/><stop offset=".5" stop-color="#FFF4DC"/><stop offset="1" stop-color="#BFE3FF"/></linearGradient>
+</defs>
+<rect width="620" height="440" rx="16" fill="url(#cielo)"/>
+<!-- sol -->
+<g transform="translate(70,62)">
+  <circle r="26" fill="#FFC000"><animate attributeName="r" values="24;28;24" dur="3s" repeatCount="indefinite"/></circle>
+  <g stroke="#FFC000" stroke-width="4" stroke-linecap="round">
+    <line x1="0" y1="-40" x2="0" y2="-50"/><line x1="0" y1="40" x2="0" y2="50"/><line x1="-40" y1="0" x2="-50" y2="0"/><line x1="40" y1="0" x2="50" y2="0"/>
+    <line x1="28" y1="28" x2="36" y2="36"/><line x1="-28" y1="-28" x2="-36" y2="-36"/><line x1="28" y1="-28" x2="36" y2="-36"/><line x1="-28" y1="28" x2="-36" y2="36"/>
+  </g>
+</g>
+<!-- rayos hacia las placas -->
+<path d="M100 80 L170 128" stroke="#FFC000" stroke-width="2" stroke-dasharray="4 6"><animate attributeName="stroke-dashoffset" values="20;0" dur="1s" repeatCount="indefinite"/></path>
+<!-- suelo -->
+<rect x="0" y="392" width="620" height="48" fill="#e9f0ec"/>
+<!-- edificio principal -->
+<rect x="120" y="150" width="300" height="242" fill="#f6f8f8" stroke="#b9c7c9" stroke-width="2"/>
+<!-- placas fotovoltaicas -->
+<g fill="#1f3f73" stroke="#9fc3ff" stroke-width="1">
+  <path d="M140 150 l12 -22 h44 l-12 22z"/><path d="M200 150 l12 -22 h44 l-12 22z"/><path d="M260 150 l12 -22 h44 l-12 22z"/>
+</g>
+<text x="150" y="116" class="t">Fotovoltaica</text>
+<!-- estación meteorológica -->
+<g transform="translate(380,150)">
+  <line x1="0" y1="0" x2="0" y2="-62" stroke="#5d6b70" stroke-width="3"/>
+  <g transform="translate(0,-62)">
+    <g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="2s" repeatCount="indefinite"/>
+      <line x1="-14" y1="0" x2="14" y2="0" stroke="#5d6b70" stroke-width="2"/><line x1="0" y1="-14" x2="0" y2="14" stroke="#5d6b70" stroke-width="2"/>
+      <circle cx="14" cy="0" r="4" fill="#F5A604"/><circle cx="-14" cy="0" r="4" fill="#F5A604"/><circle cx="0" cy="14" r="4" fill="#F5A604"/><circle cx="0" cy="-14" r="4" fill="#F5A604"/>
+    </g>
+  </g>
+  <rect x="-9" y="-36" width="18" height="16" rx="2" fill="#fff" stroke="#5d6b70"/>
+</g>
+<text x="398" y="92" class="t">Estación</text><text x="398" y="107" class="t">meteorológica</text>
+<!-- antena de la red inalámbrica común -->
+<g transform="translate(330,150)">
+  <line x1="0" y1="0" x2="0" y2="-34" stroke="#008080" stroke-width="3"/><circle cx="0" cy="-36" r="5" fill="#008080"/>
+</g>
+<!-- ventanas: aulas actuales con medidor -->
+<g id="ventanas">
+  <g fill="#dfeeee" stroke="#b9c7c9">
+    <rect x="140" y="176" width="44" height="36" rx="3"/><rect x="200" y="176" width="44" height="36" rx="3"/><rect x="340" y="176" width="44" height="36" rx="3"/>
+    <rect x="140" y="246" width="44" height="36" rx="3"/><rect x="200" y="246" width="44" height="36" rx="3"/><rect x="260" y="246" width="44" height="36" rx="3"/><rect x="340" y="246" width="44" height="36" rx="3"/>
+    <rect x="140" y="316" width="44" height="36" rx="3"/><rect x="200" y="316" width="44" height="36" rx="3"/><rect x="340" y="316" width="44" height="36" rx="3"/>
+  </g>
+  <g fill="#008080">
+    <circle cx="178" cy="182" r="4"/><circle cx="238" cy="182" r="4"/><circle cx="378" cy="182" r="4"/>
+    <circle cx="178" cy="252" r="4"/><circle cx="238" cy="252" r="4"/><circle cx="298" cy="252" r="4"/><circle cx="378" cy="252" r="4"/>
+    <circle cx="178" cy="322" r="4"/><circle cx="238" cy="322" r="4"/><circle cx="378" cy="322" r="4"/>
+  </g>
+</g>
+<rect x="258" y="356" width="48" height="36" fill="#cfdcdc"/>
+<!-- aula prototipo: luz con temperatura de color variable -->
+<rect x="256" y="170" width="70" height="48" rx="4" stroke="#F5A604" stroke-width="3">
+  <animate attributeName="fill" values="#FFC37A;#FFF4DC;#CDEBFF;#FFF4DC;#FFC37A" dur="6s" repeatCount="indefinite"/>
+</rect>
+<g fill="#1e2a2e" opacity=".55"><circle cx="272" cy="204" r="4"/><circle cx="291" cy="204" r="4"/><circle cx="310" cy="204" r="4"/></g>
+<line x1="266" y1="178" x2="316" y2="178" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<!-- globo del aula prototipo -->
+<path d="M326 194 H430" fill="none" stroke="#F5A604" stroke-width="2"/>
+<g transform="translate(430,166)">
+  <rect width="180" height="58" rx="10" fill="#fff" stroke="#F5A604" stroke-width="2"/>
+  <text x="12" y="20" class="t">Aula prototipo y formativa</text>
+  <rect x="12" y="30" width="156" height="12" rx="6" fill="url(#kelvin)"/>
+  <circle cy="36" r="7" fill="#fff" stroke="#1e2a2e" stroke-width="2"><animate attributeName="cx" values="18;162;18" dur="6s" repeatCount="indefinite"/></circle>
+  <text x="12" y="54" class="t2" style="font-size:10px">cálida</text><text x="168" y="54" class="t2" style="font-size:10px" text-anchor="end">fría · DALI-2</text>
+</g>
+<!-- anexo: espacios singulares -->
+<rect x="430" y="300" width="170" height="92" fill="#f6f8f8" stroke="#b9c7c9" stroke-width="2"/>
+<g transform="translate(446,318)">
+  <rect width="42" height="30" rx="4" fill="#fff3d6" stroke="#F5A604"/><text x="21" y="48" text-anchor="middle" class="t2" style="font-size:10px">Cafetería</text>
+  <rect x="52" width="42" height="30" rx="4" fill="#fff3d6" stroke="#F5A604"/><text x="73" y="48" text-anchor="middle" class="t2" style="font-size:10px">Cocina</text>
+  <rect x="104" width="42" height="30" rx="4" fill="#fff3d6" stroke="#F5A604"/><text x="125" y="48" text-anchor="middle" class="t2" style="font-size:10px">Gimnasio</text>
+  <circle cx="21" cy="15" r="5" fill="#008080"/><circle cx="73" cy="15" r="5" fill="#008080"/><circle cx="125" cy="15" r="5" fill="#008080"/>
+</g>
+<text x="515" y="290" text-anchor="middle" class="t">Espacios singulares</text>
+<!-- ondas inalámbricas hacia la antena -->
+<g transform="translate(470,272) rotate(-130)">
+  <path class="onda" d="M-10 -6 A12 12 0 0 1 10 -6"><animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite"/></path>
+  <path class="onda" d="M-18 -14 A22 22 0 0 1 18 -14"><animate attributeName="opacity" values="0;1;0" dur="1.5s" begin=".3s" repeatCount="indefinite"/></path>
+  <path class="onda" d="M-26 -22 A32 32 0 0 1 26 -22"><animate attributeName="opacity" values="0;1;0" dur="1.5s" begin=".6s" repeatCount="indefinite"/></path>
+</g>
+<g transform="translate(330,100)">
+  <path class="onda" d="M-12 -4 A14 14 0 0 1 12 -4"><animate attributeName="opacity" values="0;1;0" dur="1.5s" begin=".2s" repeatCount="indefinite"/></path>
+  <path class="onda" d="M-22 -12 A26 26 0 0 1 22 -12"><animate attributeName="opacity" values="0;1;0" dur="1.5s" begin=".5s" repeatCount="indefinite"/></path>
+</g>
+<text x="312" y="74" text-anchor="end" class="t" style="fill:#008080">Red inalámbrica común</text><text x="312" y="89" text-anchor="end" class="t2">medidores de consumo</text>
+</svg>
+</div>
+  </div>
+</section>
+
+<!-- V2b · CENTINELA 2.0 (2/2) -->
+<section class="slide std" data-k="CENTINELA 2.0 · 2/2 · <b>José Ramón</b>" data-notas="Segunda mitad: conocimiento y datos. Lo más relevante: el asesoramiento energético de una empresa externa especializada; su diagnóstico no se queda en un informe, se convierte en formación para el alumnado. Además, un módulo de IA que analiza las facturas, una funcionalidad para que el alumnado conecte sus propios dispositivos MQTT (formación e investigación) y la transferencia del modelo a los centros de la línea CENTINELA.">
+  <h2>CENTINELA 2.0: lo que viene · conocimiento y datos</h2>
+  <div class="body" style="flex-direction:row;gap:26px">
+    <div style="width:430px;display:flex;flex-direction:column;gap:12px;justify-content:center">
+      <div class="card dark fade d1" style="padding:14px 18px;display:flex;gap:14px;align-items:flex-start"><span class="ico sm nar"><img src="media/i_colab.png" alt=""></span><div><h3 style="font-size:20px">Asesoramiento energético</h3><p style="font-size:16.5px;line-height:1.35">Diagnóstico de una empresa externa especializada… que después se convierte en formación para el alumnado.</p></div></div>
+      <div class="card fade d2" style="padding:14px 18px;display:flex;gap:14px;align-items:flex-start"><span class="ico sm "><img src="media/i_doc.png" alt=""></span><div><h3 style="font-size:20px">Facturación con IA</h3><p class="muted" style="font-size:16.5px;line-height:1.35">Un módulo que analiza las facturas energéticas y las cruza con el consumo medido.</p></div></div>
+      <div class="card fade d3" style="padding:14px 18px;display:flex;gap:14px;align-items:flex-start"><span class="ico sm azu"><img src="media/i_mqtt.png" alt=""></span><div><h3 style="font-size:20px">Dispositivos MQTT abiertos</h3><p class="muted" style="font-size:16.5px;line-height:1.35">El alumnado conecta sus propios dispositivos a la plataforma: leer, analizar, hacer estadística.</p></div></div>
+      <div class="card fade d4" style="padding:14px 18px;display:flex;gap:14px;align-items:flex-start"><span class="ico sm "><img src="media/i_red.png" alt=""></span><div><h3 style="font-size:20px">Transferencia</h3><p class="muted" style="font-size:16.5px;line-height:1.35">El modelo de ampliación, compartido con los centros de la línea CENTINELA.</p></div></div>
+    </div>
+    <div class="fade d2" style="flex:1;min-width:0;display:flex;align-items:center"><svg viewBox="0 0 620 440" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración: la plataforma conecta el asesoramiento energético externo, las facturas analizadas con IA, los dispositivos MQTT del alumnado y otros centros">
+<style>
+.t{font:700 14px Calibri,Carlito,"Segoe UI",sans-serif;fill:#1e2a2e}
+.t2{font:12px Calibri,Carlito,"Segoe UI",sans-serif;fill:#5d6b70}
+.tw{font:700 16px Calibri,Carlito,"Segoe UI",sans-serif;fill:#fff}
+.tw2{font:12px Calibri,Carlito,"Segoe UI",sans-serif;fill:#d6f0f0}
+.lab{font:italic 12px Calibri,Carlito,"Segoe UI",sans-serif;fill:#5d6b70}
+.f{fill:none;stroke-width:2.6;stroke-linecap:round}
+</style>
+<rect width="620" height="440" rx="16" fill="#f3f9f9"/>
+<!-- caminos (flujos) -->
+<path id="pAse" class="f" stroke="#F5A604" d="M150 96 C210 120 240 160 268 186"/>
+<path id="pForm" class="f" stroke="#F5A604" stroke-width="4" d="M100 114 C70 190 70 260 104 306"/>
+<path id="pFac" class="f" stroke="#008080" d="M470 96 C410 120 380 160 352 186"/>
+<path id="pMqtt" class="f" stroke="#2FA8DF" d="M454 330 C420 300 390 270 352 250"/>
+<path id="pAlu" class="f" stroke="#008080" d="M268 250 C230 280 200 300 160 326"/>
+<path id="pTrans" class="f" stroke="#8AB833" stroke-dasharray="6 6" d="M310 262 V372"/>
+<!-- paquetes animados -->
+<g>
+  <circle r="5" fill="#F5A604"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#pAse"/></animateMotion></circle>
+  <circle r="6" fill="#F5A604"><animateMotion dur="2.6s" begin="-1.3s" repeatCount="indefinite"><mpath href="#pForm"/></animateMotion></circle>
+  <circle r="6" fill="#F5A604"><animateMotion dur="2.6s" begin="-.2s" repeatCount="indefinite"><mpath href="#pForm"/></animateMotion></circle>
+  <circle r="5" fill="#008080"><animateMotion dur="2.4s" begin="-.6s" repeatCount="indefinite"><mpath href="#pFac"/></animateMotion></circle>
+  <circle r="5" fill="#2FA8DF"><animateMotion dur="2.2s" begin="-1s" repeatCount="indefinite"><mpath href="#pMqtt"/></animateMotion></circle>
+  <circle r="5" fill="#008080"><animateMotion dur="2.4s" begin="-.4s" repeatCount="indefinite"><mpath href="#pAlu"/></animateMotion></circle>
+  <circle r="5" fill="#8AB833"><animateMotion dur="2s" begin="-.7s" repeatCount="indefinite"><mpath href="#pTrans"/></animateMotion></circle>
+</g>
+<!-- etiquetas de los flujos -->
+<text x="222" y="132" class="lab">diagnóstico</text>
+<text x="96" y="206" class="lab" style="fill:#c07f00;font-weight:700">transfiere el</text><text x="96" y="221" class="lab" style="fill:#c07f00;font-weight:700">conocimiento</text>
+<text x="398" y="132" class="lab" text-anchor="end">análisis con IA</text>
+<text x="440" y="290" class="lab">lectura · estadística</text>
+<text x="150" y="262" class="lab">datos reales</text>
+<text x="320" y="330" class="lab">modelo replicable</text>
+<!-- centro: plataforma -->
+<circle cx="310" cy="218" r="62" fill="#008080"><animate attributeName="r" values="60;64;60" dur="3s" repeatCount="indefinite"/></circle>
+<circle cx="310" cy="218" r="76" fill="none" stroke="#008080" stroke-opacity=".25" stroke-width="2"/>
+<text x="310" y="210" text-anchor="middle" class="tw">Plataforma</text>
+<text x="310" y="230" text-anchor="middle" class="tw">CENTINELA 2.0</text>
+<text x="310" y="248" text-anchor="middle" class="tw2">captia.ai</text>
+<!-- nodo: asesoramiento energético (destacado) -->
+<g transform="translate(20,40)">
+  <rect width="190" height="74" rx="12" fill="#F5A604"/>
+  <text x="16" y="28" class="t" style="fill:#2b1e00">Asesoramiento energético</text>
+  <text x="16" y="48" class="t2" style="fill:#3b2a00">empresa externa especializada</text>
+  <text x="16" y="64" class="t2" style="fill:#3b2a00">diagnóstico y recomendaciones</text>
+</g>
+<!-- nodo: facturas -->
+<g transform="translate(420,40)">
+  <rect width="180" height="74" rx="12" fill="#fff" stroke="#008080" stroke-width="2"/>
+  <g transform="translate(16,14)"><rect width="30" height="40" rx="3" fill="#e6f3f3" stroke="#008080"/><line x1="6" y1="12" x2="24" y2="12" stroke="#008080"/><line x1="6" y1="20" x2="24" y2="20" stroke="#008080"/><line x1="6" y1="28" x2="18" y2="28" stroke="#008080"/></g>
+  <text x="56" y="30" class="t">Facturas</text><text x="56" y="48" class="t2">energéticas</text><text x="56" y="63" class="t2">+ consumo medido</text>
+</g>
+<!-- nodo: alumnado -->
+<g transform="translate(20,306)">
+  <rect width="190" height="74" rx="12" fill="#fff" stroke="#F5A604" stroke-width="3"/>
+  <g transform="translate(18,18)" fill="#008080"><circle cx="10" cy="8" r="7"/><path d="M-2 34 a12 12 0 0 1 24 0z"/><circle cx="32" cy="8" r="7" opacity=".7"/><path d="M20 34 a12 12 0 0 1 24 0z" opacity=".7"/></g>
+  <text x="72" y="30" class="t">Alumnado</text><text x="72" y="48" class="t2">formación,</text><text x="72" y="63" class="t2">modelos de IA</text>
+</g>
+<!-- nodo: dispositivos MQTT -->
+<g transform="translate(404,306)">
+  <rect width="200" height="74" rx="12" fill="#fff" stroke="#2FA8DF" stroke-width="2"/>
+  <g transform="translate(14,16)"><rect width="38" height="28" rx="3" fill="#2FA8DF"/><g fill="#fff"><rect x="6" y="6" width="10" height="8" rx="1"/><circle cx="28" cy="10" r="3"/><rect x="6" y="18" width="26" height="3" rx="1"/></g><g stroke="#2FA8DF" stroke-width="2"><line x1="8" y1="28" x2="8" y2="34"/><line x1="19" y1="28" x2="19" y2="34"/><line x1="30" y1="28" x2="30" y2="34"/></g></g>
+  <text x="62" y="30" class="t">Dispositivos</text><text x="62" y="48" class="t2">MQTT del alumnado</text><text x="62" y="63" class="t2">formación e investigación</text>
+</g>
+<!-- nodo: otros centros -->
+<g transform="translate(232,372)">
+  <rect width="156" height="52" rx="12" fill="#8AB833"/>
+  <text x="78" y="22" text-anchor="middle" class="t" style="fill:#fff">Otros centros</text>
+  <text x="78" y="40" text-anchor="middle" class="t2" style="fill:#f1f8e6">línea CENTINELA</text>
+</g>
+</svg>
+</div>
+  </div>
+</section>
+
+<!-- 18 · CIERRE -->
+<section class="slide std" data-k="CIERRE · <b>José Ramón</b>" data-notas="Cierre: objetivo del −15 % y llamada a colaborar.">
+  <h2>Cierre y colaboración</h2>
+  <div class="body" style="flex-direction:row;gap:40px;align-items:center">
+    <div class="card dark fade d1" style="width:400px;height:300px;display:flex;flex-direction:column;justify-content:center;text-align:center">
+      <div class="big">−15 %</div><p style="font-size:20px;margin-top:12px">reducción de consumo en aulas piloto</p><p style="font-size:15px;margin-top:6px;color:#bfe9e9;font-style:italic">objetivo del proyecto</p>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:26px">
+      <div class="fila fade d2"><span class="ico"><img src="media/i_red.png" alt=""></span><p style="font-size:24px">Un proyecto en marcha y una red que crece.</p></div>
+      <div class="fila fade d3"><span class="ico nar"><img src="media/i_colab.png" alt=""></span><p style="font-size:24px">¿Quieres replicarlo o colaborar en innovación futura? <b style="color:var(--teal)">Hablemos.</b></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 · GRACIAS (layout de cierre ICEAI) -->
+<section class="slide gracias" data-notas="Gracias. Turno de preguntas.">
+  <div class="caja"></div><div class="banda-v"></div>
+  <div class="txt">
+    <h1 class="fade d1">Thank you / Gracias / Gràcies!</h1>
+    <p class="fade d2"><b>CENTINELA+ Physical IA en el aula</b> · IES Dr. Lluís Simarro · Xàtiva</p>
+    <p class="contacto fade d3"><b>Edgar Carbonell</b><span>e.carbonellmartine@edu.gva.es</span></p>
+    <p class="contacto fade d3"><b>José Ramón Cebolla</b><span>jr.cebollacebolla@edu.gva.es</span></p>
+  </div>
+  <img class="logo-c" src="media/iceai_logo.jpg" alt="ICEAI">
+  <img class="logo-ies" src="media/logo_simarro.png" alt="IES Dr. Lluís Simarro">
+</section>
+
+</div></div>
+<div id="visor"><button class="cerrar" id="cerrarVisor">✕ Volver a la presentación (Esc)</button><iframe id="visorFrame" title="Modelo 3D interactivo" allow="fullscreen"></iframe></div>
+<div id="notas"></div>
+<div id="prog"></div>
+<div id="hud"></div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var deck=document.getElementById('deck'), i=0, total=slides.length;
+  slides.forEach(function(s,k){
+    if(s.classList.contains('std')){
+      var lg=document.createElement('img'); lg.className='logo-ice'; lg.src='media/iceai_small.png'; lg.alt='ICEAI'; s.appendChild(lg);
+      if(s.dataset.k){var kk=document.createElement('div'); kk.className='kicker'; kk.innerHTML=s.dataset.k; s.appendChild(kk);}
+      var f=document.createElement('div'); f.className='pie';
+      f.innerHTML='<span class="izq"><img src="media/logo_simarro.png" alt=""><span>CENTINELA+ Physical IA en el aula · IES Dr. Lluís Simarro · ICEAI 2026</span></span><span class="num">'+(k+1)+'</span>';
+      s.appendChild(f);
+    }
+  });
+  function escala(){var e=Math.min(innerWidth/1280,innerHeight/720);deck.style.transform='scale('+e+')';}
+  addEventListener('resize',escala); escala();
+
+  function videos(s,play){
+    s.querySelectorAll('video').forEach(function(v){
+      if(play){try{v.currentTime=0;}catch(e){} var p=v.play(); if(p&&p.catch)p.catch(function(){});}
+      else v.pause();
+    });
+  }
+  function ir(n){
+    if(n<0||n>=total)return;
+    videos(slides[i],false);
+    slides[i].classList.remove('active'); i=n; slides[i].classList.add('active');
+    videos(slides[i],true);
+    document.getElementById('prog').style.width=((i+1)/total*100)+'%';
+    document.getElementById('hud').textContent=(i+1)+' / '+total+' · ← → navegar · N notas · F pantalla completa · V vídeo · T reloj (0 reinicia)';
+    document.getElementById('notas').textContent=slides[i].dataset.notas||'';
+    history.replaceState(null,'','#'+(i+1));
+    if(i>0&&!rel.ini){rel.ini=true;rel.on=true;rel.t0=Date.now();}
+    pintaReloj();
+  }
+  // Reloj de presentación: arranca al pasar de la portada; T pausa/reanuda, 0 reinicia
+  var rel={ini:false,on:false,t0:0,acum:0}, relEl=document.getElementById('reloj'), relT=document.getElementById('relojT');
+  function seg(){return Math.floor((rel.acum+(rel.on?Date.now()-rel.t0:0))/1000);}
+  function pintaReloj(){var s=seg();relT.textContent=(s<600?'0':'')+Math.floor(s/60)+':'+('0'+s%60).slice(-2);relEl.classList.toggle('on',rel.ini&&i>0);relEl.classList.toggle('pausa',rel.ini&&!rel.on);}
+  function pausaReloj(){if(!rel.ini){rel.ini=true;rel.on=true;rel.t0=Date.now();}else if(rel.on){rel.acum+=Date.now()-rel.t0;rel.on=false;}else{rel.t0=Date.now();rel.on=true;}pintaReloj();}
+  function reiniciaReloj(){rel.acum=0;rel.t0=Date.now();rel.on=rel.ini;pintaReloj();}
+  relEl.onclick=function(e){e.stopPropagation();pausaReloj();};
+  setInterval(pintaReloj,500);
+  // Visor 3D interactivo
+  var visor=document.getElementById('visor'), frame=document.getElementById('visorFrame');
+  function abrir(url){videos(slides[i],false); frame.src=url; visor.classList.add('on');}
+  function cerrar(){visor.classList.remove('on'); frame.src='about:blank'; window.focus();}
+  document.getElementById('cerrarVisor').onclick=cerrar;
+  document.querySelectorAll('[data-visor]').forEach(function(b){b.onclick=function(e){e.stopPropagation();abrir(b.dataset.visor);};});
+  document.querySelectorAll('.vid-wrap video').forEach(function(v){if(v.controls){['pointerup','seeked','play','pause'].forEach(function(ev){v.addEventListener(ev,function(){setTimeout(function(){v.blur();},0);});});return;}v.onclick=function(){if(v.paused)v.play();else v.pause();};});
+  document.querySelectorAll('[data-vid]').forEach(function(b){b.onclick=function(e){e.stopPropagation();var v=document.getElementById(b.dataset.vid);if(v.paused)v.play();else v.pause();};});
+
+  addEventListener('keydown',function(e){
+    if(visor.classList.contains('on')){ if(e.key==='Escape'){e.preventDefault();cerrar();} return; }
+    if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>=0){e.preventDefault();ir(i+1);}
+    else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>=0){e.preventDefault();ir(i-1);}
+    else if(e.key==='n'||e.key==='N'){document.getElementById('notas').classList.toggle('on');}
+    else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
+    else if(e.key==='v'||e.key==='V'){var v=slides[i].querySelector('video');if(v){if(v.paused)v.play();else v.pause();}}
+    else if(e.key==='t'||e.key==='T'){pausaReloj();}
+    else if(e.key==='0'){reiniciaReloj();}
+    else if(e.key==='Home')ir(0); else if(e.key==='End')ir(total-1);
+  });
+  // Por si el foco se queda dentro del iframe al cerrar
+  addEventListener('message',function(e){if(e.data==='cerrar-visor')cerrar();});
+  var x0=null;
+  addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  addEventListener('touchend',function(e){if(x0===null||visor.classList.contains('on'))return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)ir(i+(d<0?1:-1));x0=null;});
+
+  var h=parseInt(location.hash.slice(1)); slides[0].classList.remove('active');
+  i=0; ir(isNaN(h)?0:Math.min(Math.max(h-1,0),total-1));
+})();
+</script>
+</body>
+</html>
