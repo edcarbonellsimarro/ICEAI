@@ -354,9 +354,17 @@ Fin de la 1.ª parte: paso a JoseRa (la traza del dato).">
       <div class="flecha fade d4">›</div>
       <div class="paso fade d5"><div class="n">5</div><div class="ico nar"><img src="media/i_plat.png" alt=""></div><b>Plataforma</b><span>captia.ai / Grafana</span></div>
     </div>
-    <div class="fade d2" style="display:flex;margin-top:10px">
-      <div style="flex:1 1 0;display:flex;flex-wrap:wrap;gap:5px;justify-content:center"><span style="font-size:13px;background:var(--teal-l);color:var(--teal-d);border-radius:999px;padding:3px 9px">Ocupación</span><span style="font-size:13px;background:var(--teal-l);color:var(--teal-d);border-radius:999px;padding:3px 9px">CO₂</span><span style="font-size:13px;background:var(--teal-l);color:var(--teal-d);border-radius:999px;padding:3px 9px">Temperatura</span><span style="font-size:13px;background:var(--teal-l);color:var(--teal-d);border-radius:999px;padding:3px 9px">Humedad</span><span style="font-size:13px;background:var(--teal-l);color:var(--teal-d);border-radius:999px;padding:3px 9px">Ruido</span><span style="font-size:13px;background:var(--teal-l);color:var(--teal-d);border-radius:999px;padding:3px 9px">Luminosidad</span><span style="font-size:13px;background:var(--teal-l);color:var(--teal-d);border-radius:999px;padding:3px 9px">Consumo eléctrico</span></div>
-      <div style="flex:4 1 120px"></div>
+<style>.ej{display:flex;margin-top:10px}.ej>div{flex:1 1 0;display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-content:flex-start}.ej>i{width:30px;flex:none}.ej span{font-size:13px;border-radius:999px;padding:3px 9px;line-height:1.25}.ej .t span{background:var(--teal-l);color:var(--teal-d)}.ej .n span{background:#fdebc4;color:#7a5200}.ej .a span{background:#d9eef9;color:#1b6a92}.ej code{font:12px Consolas,"Courier New",monospace}</style>
+    <div class="ej">
+      <div class="t fade d1"><span>Ocupación</span><span>CO₂</span><span>Temperatura</span><span>Humedad</span><span>Ruido</span><span>Luminosidad</span><span>Consumo eléctrico</span></div>
+      <i></i>
+      <div class="n fade d2"><span><code>aula/A12/co2</code></span><span><code>aula/A12/temp</code></span><span><code>{"co2": 812}</code></span><span><code>QoS 1</code></span><span><code>retain</code></span></div>
+      <i></i>
+      <div class="a fade d3"><span><code>mqtt_consumer</code></span><span><code>topic → tag aula</code></span><span><code>json → campos</code></span><span><code>timestamp</code></span><span><code>outputs.influxdb</code></span></div>
+      <i></i>
+      <div class="t fade d4"><span>bucket centinela</span><span>measurement ambiente</span><span>tags: aula, planta</span><span>fields: co2, temp…</span><span>series temporales</span></div>
+      <i></i>
+      <div class="n fade d5"><span>paneles por aula</span><span>histórico y tendencias</span><span>alertas CO₂ > 1000</span><span>exportar CSV</span><span>datasets para IA</span></div>
     </div></div>
     <div class="banda fade d6">Una cadena estándar y ordenada y, precisamente por estar estandarizada, reproducible en cualquier centro.</div>
   </div>
