@@ -1,12 +1,12 @@
 ---
-titulo: "CENTINELA+ — Cuando el propio instituto se convierte en el mejor laboratorio"
+titulo: "CENTINELA+ Physical AI en el aula — Cuando el propio instituto se convierte en el mejor laboratorio"
 evento: "ICEAI 2026 · Congreso Internacional de Inteligencia Artificial Educativa (Alicante)"
-fuente: "CENTINELA_ICEAI_2026_v4.html — extracción por diapositiva"
-version: "v4 (03-12-2026) — sobre la v3 de Edgar (repo edcarbonellsimarro/ICEAI, commit cced1a0)"
-ponentes: "Edgar Carbonell (1-10) · José Ramón Cebolla (11-22)"
+fuente: "CENTINELA_ICEAI_2026_v4.html (retocada por Edgar) — extracción por diapositiva"
+version: "v4 de Edgar (03-12-2026, repo edcarbonellsimarro/ICEAI, commit 66ed1d5) + correcciones finales de JoseRa (enlaces, subtítulo, nota del guion)"
+ponentes: "Edgar Carbonell (1-9) · José Ramón Cebolla (10-21)"
 duracion: "20 min"
 publicacion: "https://edcarbonellsimarro.github.io/ICEAI/ (QR de la portada → index.html → v4 y PDF)"
-guion: "guion_JoseRa/ (un .md por diapositiva 11-21)"
+guion: "guion_JoseRa/ (un .md por diapositiva 10-20)"
 ---
 
 # Presentación CENTINELA+ · ICEAI 2026 (v4) — contenido por diapositiva
@@ -14,32 +14,53 @@ guion: "guion_JoseRa/ (un .md por diapositiva 11-21)"
 > Equivalente legible del HTML interactivo: texto, gráficos, recursos y notas del ponente.
 > Se omiten CSS, rutas SVG, el QR dibujado en SVG y el JavaScript. Los ficheros `media/` y `3d/` están en el repositorio.
 
-## Estructura del relato
+## Estructura del relato (21 diapositivas)
 
 | Bloque | Diapositivas | Ponente |
 |---|---|---|
-| El centro, la red, qué es y por qué | 1-4 | Edgar |
-| Instalación: 3D, dispositivos, patrón, edificio conectado, plataforma | 5-10 | Edgar |
-| Arquitectura: traza del dato, dos mundos | 11-12 | JoseRa |
-| **Curso 2025-26** (reutilizable sin instalación): reto del dato, dos vías, casos, vídeos, kit | 13-17 | JoseRa |
-| **Curso 2026-27**: formación MLOps (con la instalación operativa) | 18 | JoseRa |
-| Propuesta 2026-27: CENTINELA 2.0 (edificio, conocimiento y datos) | 19-20 | JoseRa |
-| Cierre y gracias | 21-22 | JoseRa |
+| El centro, la red, qué es y por qué | 1-5 | Edgar |
+| Instalación: 3D, dispositivos, edificio conectado, plataforma | 6-9 | Edgar |
+| Arquitectura: traza del dato, dos mundos | 10-11 | José Ramón |
+| **Curso 2025-26** (reutilizable sin instalación): reto del dato, dos vías, casos, vídeos, kit | 12-16 | José Ramón |
+| **Curso 2026-27**: formación MLOps (con la instalación operativa) | 17 | José Ramón |
+| Propuesta 2026-27: CENTINELA 2.0 (edificio, conocimiento y datos) | 18-19 | José Ramón |
+| Cierre y gracias (con contactos) | 20-21 | José Ramón |
 
-## Cambios v3 → v4
+## Cambios respecto a la v3
 
-| # | Diapositiva | Cambio |
-|---|---|---|
-| 1 | Portada | QR «Llévate la presentación» → edcarbonellsimarro.github.io/ICEAI; notas con el nuevo orden |
-| 8 | Un patrón que se repite | «34 aulas: alcance final planificado» → «34 aulas instaladas» |
-| 11 | Traza del dato | Etiquetas MQTT/Telegraf/InfluxDB con el esquema real de CAPTIA (Guía del alumnado v4), no ejemplos inventados |
-| 12 | Dos mundos | Notas: puente hacia MLOps |
-| 13-17 | Reto, vías, casos, vídeos, kit | Etiqueta «CURSO 2025-26» en el encabezado (los títulos no cambian) |
-| 14 | Dos vías | Vía A: enlace y QR a los datasets por caso (kit → casos-de-uso-reutilizables) |
-| 16 | Vídeos | Hueco de vídeo → mosaico estático de la lista (8 miniaturas locales, enlazadas) |
-| 18 | Formación MLOps | Movida de la posición 15 a la 18 (abre el bloque 2026-27); etiqueta «CURSO 2026-27» |
-| — | Impresión | `@media print`: sin animaciones, el mapa y los trazos visibles en el PDF |
-| — | index.html | Nuevo: punto de entrada estable del QR (redirige a v4, enlaza el PDF, el kit y los vídeos) |
+**Hechos por JoseRa (v4 = vJoserra):**
+
+| Diapositiva | Cambio |
+|---|---|
+| 1 Portada | QR «Llévate la presentación» → edcarbonellsimarro.github.io/ICEAI |
+| 10 Traza del dato | Etiquetas MQTT/Telegraf/InfluxDB con el esquema real de CAPTIA (Guía del alumnado v4) |
+| 11 Dos mundos | Notas: puente hacia MLOps |
+| 12-16 | Etiqueta «CURSO 2025-26» en el encabezado (los títulos no cambian) |
+| 13 Dos vías | Vía A: enlace y QR a los datasets por caso (kit → casos-de-uso-reutilizables) |
+| 15 Vídeos | Mosaico estático de la lista (8 miniaturas locales, enlazadas) |
+| 17 Formación MLOps | Movida al inicio del bloque 2026-27; etiqueta «CURSO 2026-27» |
+| Impresión | `@media print` sin animaciones (mapa y trazos visibles en el PDF) |
+| index.html | Punto de entrada estable del QR |
+
+**Retoques de Edgar sobre esa v4:**
+
+| Diapositiva | Cambio |
+|---|---|
+| 1 Portada · pie · 21 Gracias | Subtítulo nuevo (en su versión, «Physical IA en el aula») |
+| — | Eliminada «Un patrón que se repite» (34 aulas, patrón replicable, control local): 22 → 21 diapositivas |
+| 10-20 | Ponente «JoseRa» → «José Ramón» en el encabezado |
+| 21 Gracias | Fondo con la fachada del Simarro y correos de contacto de los dos ponentes |
+| Toda | Reloj de presentación (abajo a la derecha; arranca al salir de la portada; T pausa/reanuda, 0 reinicia; oculto al imprimir) |
+
+**Correcciones finales (JoseRa, 03-12-2026):**
+
+| Diapositiva | Cambio |
+|---|---|
+| 1 · pie · 21 · `<title>` | «Physical IA en el aula» → «Physical AI en el aula» |
+| 2 | La URL escrita `ieslluissimarro.org/projectes/excelencia` pasa a ser enlace |
+| 15 | La URL escrita de la lista de YouTube pasa a ser enlace |
+| 16 | La URL escrita del kit `github.com/JoseRamonProfesor/centinela-ies-simarro` pasa a ser enlace |
+| 10 (notas) | Ruta del guion: `11_traza_del_dato.md` → `10_traza_del_dato.md` |
 
 ## Enlaces y QR
 
@@ -47,21 +68,19 @@ guion: "guion_JoseRa/ (un .md por diapositiva 11-21)"
 |---|---|---|
 | Presentación (QR portada) | https://edcarbonellsimarro.github.io/ICEAI/ | 1 |
 | Web del centro | https://ieslluissimarro.org/projectes/excelencia/ | 2 |
-| Datasets públicos por caso | https://github.com/JoseRamonProfesor/centinela-ies-simarro/tree/main/casos-de-uso-reutilizables | 14 |
-| Generador sintético | https://github.com/captia-technology/captia-synthetic-data-bms | 14 |
-| Lista de vídeos | https://www.youtube.com/playlist?list=PLBpxYI9K1yOJ6ReU5TXAq5S0gi65KkYMo | 16 |
-| Kit de reutilización | https://github.com/JoseRamonProfesor/centinela-ies-simarro | 17 |
+| Datasets públicos por caso | https://github.com/JoseRamonProfesor/centinela-ies-simarro/tree/main/casos-de-uso-reutilizables | 13 |
+| Generador sintético | https://github.com/captia-technology/captia-synthetic-data-bms | 13 |
+| Lista de vídeos | https://www.youtube.com/playlist?list=PLBpxYI9K1yOJ6ReU5TXAq5S0gi65KkYMo | 15 |
+| Kit de reutilización | https://github.com/JoseRamonProfesor/centinela-ies-simarro | 16 |
+| Contacto | e.carbonellmartine@edu.gva.es · jr.cebollacebolla@edu.gva.es | 21 |
 
 ---
 
-## Diapositiva 1 — CENTINELA+
+## Diapositiva 1 — CENTINELA+ · Physical AI en el aula
 **Texto en pantalla:**
 - Cuando el propio instituto se convierte en el mejor laboratorio
 - Qué hemos montado y cómo tu centro puede reutilizarlo
-- Sostenibilidad
-- Energía
-- IA
-- Educación
+- Pilares: Sostenibilidad · Energía · IA · Educación
 - Edgar Carbonell · José Ramón Cebolla
 - IES Dr. Lluís Simarro · Xàtiva · Centro de Excelencia de FP en IA y Big Data
 - ORGANISING:
@@ -69,7 +88,7 @@ guion: "guion_JoseRa/ (un .md por diapositiva 11-21)"
 - https://iceai.myeducationcongress.org
 **Recursos:** `media/iceai_logo.jpg`, `media/i_sost.png`, `media/i_energia.png`, `media/i_ia.png`, `media/i_edu.png`, `media/logo_simarro.png`, `media/organizadores.png`, `media/cefire.png`, `media/gva.png`, `media/qr_presentacion.png`
 **Enlace:** https://edcarbonellsimarro.github.io/ICEAI/
-**Notas del ponente:** Presentación. 20 minutos en total. Reparto en dos bloques: 1.ª parte, Edgar (diapositivas 1-10: el centro y la red de excelencia, introducción, el centro en 3D, instalación y plataforma) · 2.ª parte, JoseRa (11-22: arquitectura, curso 2025-26 —reto del dato, dos vías, casos, vídeos y kit—, curso 2026-27 —formación MLOps y CENTINELA 2.0— y cierre). Al empezar: «En la esquina tenéis un QR con la presentación, el PDF y el kit; no hace falta tomar notas».
+**Notas del ponente:** Presentación. 20 minutos en total. Reparto en dos bloques: 1.ª parte, Edgar (diapositivas 1-9: el centro y la red de excelencia, introducción, el centro en 3D, instalación y plataforma) · 2.ª parte, José Ramón (10-21: arquitectura, curso 2025-26 —reto del dato, dos vías, casos, vídeos y kit—, curso 2026-27 —formación MLOps y CENTINELA 2.0— y cierre). Al empezar: «En la esquina tenéis un QR con la presentación, el PDF y el kit; no hace falta tomar notas».
 
 ---
 
@@ -155,21 +174,7 @@ guion: "guion_JoseRa/ (un .md por diapositiva 11-21)"
 
 ---
 
-## Diapositiva 8 — Un patrón que se repite
-*Kicker / ponente:* INSTALACIÓN · EDGAR
-**Texto en pantalla:**
-- Patrón replicable
-- Cada aula sigue el mismo patrón: ampliar es replicar, no rediseñar.
-- Robusto
-- Sigue funcionando aunque caiga la parte digital (control local).
-- 34
-- aulas instaladas (≈ ½ del edificio)
-**Recursos:** `media/i_patron.png`, `media/i_robusto.png`, `media/foto_cuadro.jpg`, `media/foto_termostato.jpg`
-**Notas del ponente:** El patrón por aula es el mismo: ampliar es replicar. Control local: si cae la parte digital, el aula sigue funcionando.
-
----
-
-## Diapositiva 9 — Edificio conectado
+## Diapositiva 8 — Edificio conectado
 *Kicker / ponente:* INSTALACIÓN · EDGAR
 **Texto en pantalla:**
 - 34 aulas · 4 líneas · 3 plantas — cada línea es un bus con su cabecera
@@ -181,7 +186,7 @@ guion: "guion_JoseRa/ (un .md por diapositiva 11-21)"
 
 ---
 
-## Diapositiva 10 — Plataforma web CENTINELA
+## Diapositiva 9 — Plataforma web CENTINELA
 *Kicker / ponente:* PLATAFORMA WEB · EDGAR
 **Texto en pantalla:**
 - Donde el centro vive el dato día a día: captia.ai
@@ -190,12 +195,12 @@ guion: "guion_JoseRa/ (un .md por diapositiva 11-21)"
 - Automatizaciones y consignas — controladas y registradas
 **Recursos:** `media/i_paneles.png`, `media/i_alarma.png`, `media/i_act.png`
 **Vídeo:** `media/Plataforma.mp4`, `media/Plataforma.webm` (póster `media/poster_plataforma.jpg`)
-**Notas del ponente:** Donde el centro vive el dato: paneles por aula, alarmas y automatizaciones registradas. Vídeo de 1 min: SCADA de la planta, detalle de un aula, dashboards, automatizaciones y variables (sin sonido). Fin de la 1.ª parte: paso a JoseRa (la traza del dato).
+**Notas del ponente:** Donde el centro vive el dato: paneles por aula, alarmas y automatizaciones registradas. Vídeo de 1 min: SCADA de la planta, detalle de un aula, dashboards, automatizaciones y variables (sin sonido). Fin de la 1.ª parte: paso a José Ramón (la traza del dato).
 
 ---
 
-## Diapositiva 11 — La traza del dato: del aula a la pantalla
-*Kicker / ponente:* ARQUITECTURA · 1/2 · JoseRa
+## Diapositiva 10 — La traza del dato: del aula a la pantalla
+*Kicker / ponente:* ARQUITECTURA · 1/2 · José Ramón
 **Texto en pantalla:**
 - 1 Sensor del aula (mide en continuo) › 2 MQTT (envía cada medida) › 3 Telegraf (recoge y captura) › 4 InfluxDB (histórico de datos) › 5 Plataforma (captia.ai / Grafana)
 - Qué se mide: Ocupación · CO₂ · Temperatura · Humedad · Ruido · Luminosidad · Consumo eléctrico
@@ -205,12 +210,12 @@ guion: "guion_JoseRa/ (un .md por diapositiva 11-21)"
 - Plataforma: paneles por aula · histórico y tendencias · alertas CO₂ > 1000 · exportar CSV · datasets para IA
 - Una cadena estándar y ordenada y, precisamente por estar estandarizada, reproducible en cualquier centro.
 **Recursos:** `media/i_sensor.png`, `media/i_mqtt.png`, `media/i_telegraf.png`, `media/i_db.png`, `media/i_plat.png`
-**Notas del ponente:** Recorrido del dato en cinco pasos estándar. Fila de etiquetas: la primera es lo que mide el aula; la última, lo que obtiene el centro; las tres centrales son el detalle técnico real (esquema de CAPTIA, el mismo que usa el kit). No leerlas: señalar el topic y decir «el propio nombre del mensaje ya dice de qué aula y qué variable es». Guion detallado: guion_JoseRa/11_traza_del_dato.md
+**Notas del ponente:** Recorrido del dato en cinco pasos estándar. Fila de etiquetas: la primera es lo que mide el aula; la última, lo que obtiene el centro; las tres centrales son el detalle técnico real (esquema de CAPTIA, el mismo que usa el kit). No leerlas: señalar el topic y decir «el propio nombre del mensaje ya dice de qué aula y qué variable es». Guion detallado: guion_JoseRa/10_traza_del_dato.md
 
 ---
 
-## Diapositiva 12 — Dos mundos conectados
-*Kicker / ponente:* ARQUITECTURA · 2/2 · JoseRa
+## Diapositiva 11 — Dos mundos conectados
+*Kicker / ponente:* ARQUITECTURA · 2/2 · José Ramón
 **Texto en pantalla:**
 - Mundo del edificio y CAPTIA
 - Sensores → datos → plataforma CAPTIA de operación del centro.
@@ -223,8 +228,8 @@ guion: "guion_JoseRa/ (un .md por diapositiva 11-21)"
 
 ---
 
-## Diapositiva 13 — El reto del dato: el punto de partida
-*Kicker / ponente:* CURSO 2025-26 · EL RETO DEL DATO · JoseRa
+## Diapositiva 12 — El reto del dato: el punto de partida
+*Kicker / ponente:* CURSO 2025-26 · EL RETO DEL DATO · José Ramón
 **Texto en pantalla:**
 - Los sensores acaban de instalarse
 - Los modelos necesitan meses de historia para aprender
@@ -234,8 +239,8 @@ guion: "guion_JoseRa/ (un .md por diapositiva 11-21)"
 
 ---
 
-## Diapositiva 14 — Dos vías complementarias
-*Kicker / ponente:* CURSO 2025-26 · EL RETO DEL DATO · JoseRa
+## Diapositiva 13 — Dos vías complementarias
+*Kicker / ponente:* CURSO 2025-26 · EL RETO DEL DATO · José Ramón
 **Texto en pantalla:**
 - Vía A · Datasets públicos
 - Conjuntos de datos reales de otros edificios y aulas, con variables parecidas a las de CENTINELA. Permiten entrenar y validar modelos ya. Qué dataset usa cada caso: github.com/JoseRamonProfesor/centinela-ies-simarro → casos-de-uso-reutilizables
@@ -249,8 +254,8 @@ guion: "guion_JoseRa/ (un .md por diapositiva 11-21)"
 
 ---
 
-## Diapositiva 15 — Casos de uso con tu alumnado
-*Kicker / ponente:* CURSO 2025-26 · KIT REPLICABLE · 1/3 · JoseRa
+## Diapositiva 14 — Casos de uso con tu alumnado
+*Kicker / ponente:* CURSO 2025-26 · KIT REPLICABLE · 1/3 · José Ramón
 **Texto en pantalla:**
 - Predicción de consumo — eléctrico a 24 h
 - Calidad de aire — confort y ocupación
@@ -264,8 +269,8 @@ guion: "guion_JoseRa/ (un .md por diapositiva 11-21)"
 
 ---
 
-## Diapositiva 16 — Los vídeos del alumnado
-*Kicker / ponente:* CURSO 2025-26 · KIT REPLICABLE · 2/3 · JoseRa
+## Diapositiva 15 — Los vídeos del alumnado
+*Kicker / ponente:* CURSO 2025-26 · KIT REPLICABLE · 2/3 · José Ramón
 **Texto en pantalla:**
 - Cada equipo defiende su proyecto con un vídeo divulgativo para público no técnico.
 - Lista de reproducción completa
@@ -288,8 +293,8 @@ guion: "guion_JoseRa/ (un .md por diapositiva 11-21)"
 
 ---
 
-## Diapositiva 17 — Llévatelo a tu centro
-*Kicker / ponente:* CURSO 2025-26 · KIT REPLICABLE · 3/3 · JoseRa
+## Diapositiva 16 — Llévatelo a tu centro
+*Kicker / ponente:* CURSO 2025-26 · KIT REPLICABLE · 3/3 · José Ramón
 **Texto en pantalla:**
 - Enunciados del proyecto — y guías para el alumnado
 - Arquitectura de referencia — y guía de organización de datos
@@ -303,8 +308,8 @@ guion: "guion_JoseRa/ (un .md por diapositiva 11-21)"
 
 ---
 
-## Diapositiva 18 — Formación MLOps: del dato real al aula
-*Kicker / ponente:* CURSO 2026-27 · FORMACIÓN MLOPS · JoseRa
+## Diapositiva 17 — Formación MLOps: del dato real al aula
+*Kicker / ponente:* CURSO 2026-27 · FORMACIÓN MLOPS · José Ramón
 **Texto en pantalla:**
 - Datos reales — el alumnado exporta datasets del propio edificio
 - Compite y aprende — reto en Codabench con ranking de modelos
@@ -314,8 +319,8 @@ guion: "guion_JoseRa/ (un .md por diapositiva 11-21)"
 
 ---
 
-## Diapositiva 19 — CENTINELA 2.0: lo que viene · el edificio
-*Kicker / ponente:* CENTINELA 2.0 · 1/2 · JoseRa
+## Diapositiva 18 — CENTINELA 2.0: lo que viene · el edificio
+*Kicker / ponente:* CENTINELA 2.0 · 1/2 · José Ramón
 **Texto en pantalla:**
 - Curso 2026-27 · propuesta en preparación
 - Monitorización inalámbrica
@@ -330,8 +335,8 @@ guion: "guion_JoseRa/ (un .md por diapositiva 11-21)"
 
 ---
 
-## Diapositiva 20 — CENTINELA 2.0: lo que viene · conocimiento y datos
-*Kicker / ponente:* CENTINELA 2.0 · 2/2 · JoseRa
+## Diapositiva 19 — CENTINELA 2.0: lo que viene · conocimiento y datos
+*Kicker / ponente:* CENTINELA 2.0 · 2/2 · José Ramón
 **Texto en pantalla:**
 - Asesoramiento energético
 - Diagnóstico de una empresa externa especializada… que después se convierte en formación para el alumnado.
@@ -347,8 +352,8 @@ guion: "guion_JoseRa/ (un .md por diapositiva 11-21)"
 
 ---
 
-## Diapositiva 21 — Cierre y colaboración
-*Kicker / ponente:* CIERRE · JoseRa
+## Diapositiva 20 — Cierre y colaboración
+*Kicker / ponente:* CIERRE · José Ramón
 **Texto en pantalla:**
 - −15 % reducción de consumo en aulas piloto
 - objetivo del proyecto
@@ -359,10 +364,11 @@ guion: "guion_JoseRa/ (un .md por diapositiva 11-21)"
 
 ---
 
-## Diapositiva 22 — Thank you / Gracias / Gràcies!
+## Diapositiva 21 — Thank you / Gracias / Gràcies!
 **Texto en pantalla:**
-- CENTINELA+ · IES Dr. Lluís Simarro · Xàtiva
-- Edgar Carbonell · José Ramón Cebolla
+- CENTINELA+ Physical AI en el aula · IES Dr. Lluís Simarro · Xàtiva
+- Edgar Carbonell · e.carbonellmartine@edu.gva.es
+- José Ramón Cebolla · jr.cebollacebolla@edu.gva.es
 **Recursos:** `media/iceai_logo.jpg`, `media/logo_simarro.png`
 **Notas del ponente:** Gracias. Turno de preguntas.
 
