@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CENTINELA+ · ICEAI 2026</title>
+<style>
+:root{
+  --teal:#008080; --teal-d:#006666; --teal-l:#e6f3f3; --teal-ll:#f3f9f9;
+  --azul:#71CBF4; --naranja:#F5A604; --amarillo:#FFC000; --verde:#8AB833; --azul2:#0989B1; --marron:#996600;
+  --tinta:#1e2a2e; --gris:#5d6b70; --linea:#d7e3e3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#10191b;font-family:Calibri,Carlito,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--tinta)}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .45s ease;overflow:hidden}
+.slide.active{opacity:1;pointer-events:auto}
+
+/* ---------- Plantilla ICEAI: diapositiva de contenido ---------- */
+.std{padding:96px 72px 60px 96px}
+.std::before{content:"";position:absolute;left:0;top:0;bottom:0;width:25px;background:var(--azul)}
+.std::after{content:"";position:absolute;left:25px;top:0;bottom:0;width:18px;background:var(--naranja)}
+.std .logo-ice{position:absolute;top:12px;right:22px;height:46px}
+.kicker{position:absolute;top:28px;left:96px;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);font-weight:700}
+.kicker b{color:var(--naranja)}
+h1{font-family:"Calibri Light",Calibri,Carlito,"Segoe UI Light","Segoe UI",sans-serif;font-weight:300}
+h2{font-family:"Calibri Light",Calibri,Carlito,"Segoe UI Light","Segoe UI",sans-serif;font-weight:300;position:absolute;top:50px;left:96px;right:200px;font-size:42px;line-height:1.1;color:var(--teal)}
+.body{position:absolute;top:128px;left:96px;right:64px;bottom:58px;display:flex;flex-direction:column}
+h3{font-size:22px;font-weight:700;color:var(--tinta);margin-bottom:4px}
+p,li{font-size:21px;line-height:1.4}
+.muted{color:var(--gris)}
+.pie{position:absolute;left:96px;right:30px;bottom:16px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--gris)}
+.pie .izq{display:flex;align-items:center;gap:12px}
+.pie img{height:22px}
+.pie .num{font-weight:700;color:var(--teal);font-size:15px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:20px 22px;box-shadow:0 6px 18px rgba(0,80,80,.06)}
+.card.soft{background:var(--teal-ll)}
+.card.dark{background:var(--teal);border-color:var(--teal);color:#fff}
+.card.dark h3,.card.dark p{color:#fff}
+.banda{background:var(--teal);color:#fff;border-radius:12px;padding:14px 22px;font-size:19px;font-weight:700;margin-top:auto}
+.banda.nar{background:var(--naranja);color:#2b1e00}
+.ico{width:58px;height:58px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;flex:none}
+.ico img{width:30px;height:30px}
+.ico.nar{background:var(--naranja)}.ico.azu{background:var(--azul)}
+.ico.sm{width:46px;height:46px}.ico.sm img{width:24px;height:24px}
+.fila{display:flex;gap:16px;align-items:center}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px;min-height:0}
+.caso{padding:24px 24px}
+.fade{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.slide.active .fade{opacity:1;transform:none}
+.slide.active .d1{transition-delay:.12s}.slide.active .d2{transition-delay:.3s}.slide.active .d3{transition-delay:.48s}.slide.active .d4{transition-delay:.66s}.slide.active .d5{transition-delay:.84s}.slide.active .d6{transition-delay:1.02s}
+a{color:var(--azul2)}
+
+/* ---------- Portada (layout Title de ICEAI) ---------- */
+.portada .logo-grande{position:absolute;left:0;top:10px;width:684px}
+.portada .titulo{position:absolute;left:374px;top:196px;width:840px}
+.portada h1{font-size:84px;color:var(--teal);line-height:1}
+.portada .sub{font-size:28px;color:var(--tinta);margin-top:14px;font-style:italic}
+.portada .sub2{font-size:20px;color:var(--gris);margin-top:8px}
+.portada .autores{margin-top:26px;font-size:21px;color:var(--tinta)}
+.portada .autores b{color:var(--teal)}
+.portada .centro{display:flex;align-items:center;gap:16px;margin-top:22px}
+.portada .centro img{height:58px}
+.portada .centro span{font-size:16px;color:var(--gris);line-height:1.35}
+.portada .pilares{display:flex;gap:26px;margin-top:22px}
+.portada .pilar{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--gris)}
+.portada .pilar .ico{width:38px;height:38px}.portada .pilar .ico img{width:20px;height:20px}
+.portada .org-t{position:absolute;left:7px;top:576px;font-size:15px;color:var(--marron);font-weight:700}
+.portada .org{position:absolute;left:7px;top:620px;width:494px}
+.portada .cefire{position:absolute;left:514px;top:620px;height:48px}
+.portada .gva{position:absolute;left:660px;top:608px;height:80px}
+.portada .url{position:absolute;right:16px;bottom:10px;font-size:14px;color:var(--azul2)}
+
+/* ---------- Cierre (layout 8 de ICEAI) ---------- */
+.gracias .caja{position:absolute;left:0;top:0;width:1281px;height:470px;background:var(--amarillo);clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,28px 100%,0 calc(100% - 28px))}
+.gracias .banda-v{position:absolute;left:0;top:470px;width:1280px;height:28px;background:var(--verde);clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)}
+.gracias .txt{position:absolute;left:0;right:0;top:120px;text-align:center}
+.gracias .txt h1{font-size:58px;color:#111;text-shadow:0 2px 3px rgba(0,0,0,.25)}
+.gracias .txt p{font-size:24px;margin-top:22px;color:#2b2200}
+.gracias .txt .contacto{font-size:19px;margin-top:12px;color:#3a2e00}
+.gracias .logo-c{position:absolute;left:330px;top:514px;width:684px}
+.gracias .logo-ies{position:absolute;right:40px;top:560px;height:64px}
+
+/* ---------- Vídeo 3D ---------- */
+.vid-wrap{position:relative;flex:1;border-radius:14px;overflow:hidden;background:#0a0d1c;box-shadow:0 10px 30px rgba(0,40,40,.18)}
+.vid-wrap video{width:100%;height:100%;object-fit:cover;display:block}
+.vid-bar{display:flex;align-items:center;gap:14px;margin-top:12px}
+.vid-bar .aviso{font-size:14px;color:var(--gris);margin-left:auto}
+button.btn{font:inherit;font-size:16px;font-weight:700;padding:9px 18px;border-radius:999px;border:2px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer}
+button.btn.sec{background:#fff;color:var(--teal)}
+button.btn:hover{filter:brightness(1.08)}
+.chip{position:absolute;right:16px;top:14px;background:rgba(10,13,28,.72);color:#fff;font-size:15px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2)}
+
+/* ---------- Visor 3D interactivo ---------- */
+#visor{position:fixed;inset:0;z-index:50;background:#0a0d1c;display:none}
+#visor.on{display:block}
+#visor iframe{width:100%;height:100%;border:0;display:block}
+#visor .cerrar{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:51;font:700 15px Calibri,Carlito,"Segoe UI",sans-serif;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(13,17,40,.85);color:#fff;cursor:pointer}
+
+/* ---------- específicos ---------- */
+.disp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.disp figure{background:var(--teal-ll);border:1px dashed #b8d2d2;border-radius:10px;height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px}
+.disp img{max-height:84px;max-width:100%;mix-blend-mode:multiply}
+.disp figcaption{font-size:12px;color:var(--gris);margin-top:4px}
+.traza{display:flex;align-items:stretch;gap:0;margin-top:18px}
+.paso{flex:1;background:var(--teal-ll);border:1px solid var(--linea);border-radius:14px;padding:30px 10px;text-align:center}
+.paso .n{width:28px;height:28px;border-radius:50%;background:var(--naranja);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:15px}
+.paso .ico{margin:0 auto 10px}
+.paso b{display:block;font-size:22px}
+.paso span{font-size:17px;color:var(--gris)}
+.paso .ico{width:70px;height:70px}.paso .ico img{width:36px;height:36px}
+.flecha{width:30px;display:flex;align-items:center;justify-content:center;color:var(--naranja);font-size:30px;font-weight:700}
+.big{font-size:96px;font-weight:700;line-height:1;color:#fff}
+.qr{width:150px;height:150px;border:1px solid var(--linea);border-radius:8px;padding:6px;background:#fff}
+.caso{display:flex;gap:14px;align-items:center}
+.caso b{font-size:22px;display:block}.caso span{font-size:18px;color:var(--gris)}
+
+#prog{position:fixed;left:0;bottom:0;height:3px;background:var(--naranja);z-index:20;transition:width .3s}
+#hud{position:fixed;left:50%;transform:translateX(-50%);top:6px;font:12px Calibri,Carlito,"Segoe UI",sans-serif;color:#7d9096;z-index:20;opacity:.0;transition:opacity .3s}
+body:hover #hud{opacity:.8}
+#notas{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:rgba(10,20,22,.94);color:#e8f2f2;font:18px/1.45 Calibri,Carlito,"Segoe UI",sans-serif;padding:14px 22px 18px;z-index:30;display:none;white-space:pre-line}
+#notas.on{display:block}
+@media print{
+  html,body{background:#fff}
+  #stage{position:static;display:block}
+  #deck{transform:none!important;width:auto;height:auto}
+  .slide{position:relative;opacity:1;width:1280px;height:720px;page-break-after:always;break-after:page}
+  .fade{opacity:1;transform:none}
+  #hud,#prog,#notas,#visor,.vid-bar button{display:none!important}
+  @page{size:1280px 720px;margin:0}
+}
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck">
+
+<!-- 1 · PORTADA -->
+<section class="slide portada" data-notas="Presentación. 20 minutos en total. Reparto en dos bloques: 1.ª parte, Edgar (diapositivas 1-10: introducción, el centro en 3D, instalación y plataforma) · 2.ª parte, JoseRa (11-21: arquitectura, reto del dato, kit replicable, CENTINELA 2.0 y cierre).">
+  <img class="logo-grande" src="media/iceai_logo.jpg" alt="ICEAI · International Congress on Educational Artificial Intelligence">
+  <div class="titulo">
+    <h1 class="fade d1">CENTINELA+</h1>
+    <p class="sub fade d2">Cuando el propio instituto se convierte en el mejor laboratorio</p>
+    <p class="sub2 fade d2">Qué hemos montado y cómo tu centro puede reutilizarlo</p>
+    <div class="pilares fade d3">
+      <div class="pilar"><span class="ico"><img src="media/i_sost.png" alt=""></span>Sostenibilidad</div>
+      <div class="pilar"><span class="ico nar"><img src="media/i_energia.png" alt=""></span>Energía</div>
+      <div class="pilar"><span class="ico azu"><img src="media/i_ia.png" alt=""></span>IA</div>
+      <div class="pilar"><span class="ico"><img src="media/i_edu.png" alt=""></span>Educación</div>
+    </div>
+    <p class="autores fade d4"><b>Edgar Carbonell</b> · <b>José Ramón Cebolla</b> </p>
+    <div class="centro fade d4"><img src="media/logo_simarro.png" alt="IES Dr. Lluís Simarro"><span>IES Dr. Lluís Simarro · Xàtiva<br>Centro de Excelencia de FP en IA y Big Data</span></div>
+  </div>
+  <div class="org-t">ORGANISING:</div>
+  <img class="org" src="media/organizadores.png" alt="Organizadores">
+  <img class="cefire" src="media/cefire.png" alt="CEFIRE">
+  <img class="gva" src="media/gva.png" alt="Generalitat Valenciana">
+  <div class="url">https://iceai.myeducationcongress.org</div>
+</section>
+
+<!-- 2 · QUÉ SIGNIFICA -->
+<section class="slide std" data-k="INTRODUCCIÓN · <b>EDGAR</b>" data-notas="Qué es CENTINELA+. Acrónimo y la idea en una frase: el edificio como problema real y como laboratorio.">
+  <h2>Qué significa CENTINELA</h2>
+  <div class="body">
+    <div class="mid"><div class="card soft fade d1" style="display:flex;gap:30px;align-items:center;padding:30px 34px">
+      <div style="font-size:44px;font-weight:700;color:var(--teal);white-space:nowrap">CENTINELA+</div>
+      <p style="font-size:22px;font-style:italic"><b style="color:var(--naranja)">C</b>entro <b style="color:var(--naranja)">E</b>ducativo <b style="color:var(--naranja)">N</b>e<b style="color:var(--naranja)">T</b>work <b style="color:var(--naranja)">IN</b>teligente para el <b style="color:var(--naranja)">E</b>ntrenamiento, <b style="color:var(--naranja)">L</b>a investigación y el <b style="color:var(--naranja)">A</b>prendizaje</p>
+    </div>
+    <div class="card fade d2" style="display:flex;gap:26px;align-items:center;margin-top:26px;padding:28px 30px">
+      <span class="ico" style="width:76px;height:76px"><img src="media/i_edificio.png" alt="" style="width:40px;height:40px"></span>
+      <div><p style="font-size:15px;font-weight:700;color:var(--teal);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px">La idea en una frase</p>
+      <p style="font-size:28px;line-height:1.35">Convertir el propio edificio del instituto en un <b>edificio inteligente sostenible</b> que se monitoriza y optimiza con IA, y que a la vez es el <b style="color:var(--teal)">laboratorio real donde aprende el alumnado</b>.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 3 · PROBLEMA REAL -->
+<section class="slide std" data-k="EL PORQUÉ · 1/2 · <b>EDGAR</b>" data-notas="Partimos de un problema real del centro: consumo sin medir y climatización a mano.">
+  <h2>Un problema real, no inventado</h2>
+  <div class="body">
+    <div class="mid"><div class="grid2" style="grid-template-columns:1fr 1.1fr;align-items:stretch">
+      <div class="card soft fade d1" style="display:flex;align-items:center;padding:34px">
+        <p style="font-size:34px;line-height:1.3;font-style:italic;color:var(--teal)">“¿Por qué enseñar con problemas inventados cuando a nuestro alrededor tenemos problemas reales sin resolver?”</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;justify-content:center">
+        <div class="fila fade d2"><span class="ico nar"><img src="media/i_e7.png" alt=""></span><p style="font-size:23px">El centro consume energía a diario <b>sin saber cómo, cuándo ni dónde</b>.</p></div>
+        <div class="fila fade d3"><span class="ico"><img src="media/i_e8.png" alt=""></span><p style="font-size:23px">Las decisiones de climatización se toman <b>a mano</b>: sin ocupación ni previsión.</p></div>
+        <div class="fila fade d4"><span class="ico azu"><img src="media/i_energia.png" alt=""></span><p style="font-size:23px">Ese consumo se puede <b>optimizar de forma significativa</b> con la tecnología adecuada.</p></div>
+      </div>
+    </div></div>
+    <div class="banda fade d5">Eficiencia energética y formación: objetivos equivalentes. El edificio es el problema real… y ese problema es el aula.</div>
+  </div>
+</section>
+
+<!-- 4 · PERFILES -->
+<section class="slide std" data-k="EL PORQUÉ · 2/2 · <b>EDGAR</b>" data-notas="Los tres perfiles profesionales con los que trabaja el alumnado de los cursos de especialización.">
+  <h2>Perfiles de alta demanda</h2>
+  <div class="body">
+    <div class="mid"><div class="grid3">
+      <div class="card fade d1" style="padding:30px 26px"><span class="ico azu"><img src="media/i_ia.png" alt=""></span><h3 style="margin-top:18px;font-size:25px">Ingeniero/a de Machine Learning</h3><p class="muted" style="font-size:20px">Diseña y entrena algoritmos predictivos.</p></div>
+      <div class="card fade d2" style="padding:30px 26px"><span class="ico"><img src="media/i_db.png" alt=""></span><h3 style="margin-top:18px;font-size:25px">Ingeniero/a de Datos</h3><p class="muted" style="font-size:20px">Transforma datos brutos en información útil mediante <i>pipelines</i>.</p></div>
+      <div class="card fade d3" style="padding:30px 26px"><span class="ico nar"><img src="media/i_devops.png" alt=""></span><h3 style="margin-top:18px;font-size:25px">Especialista en DevOps</h3><p class="muted" style="font-size:20px">Automatiza el despliegue y el mantenimiento de los sistemas.</p></div>
+    </div></div>
+    <div class="banda fade d4"><b>Integración curricular:</b> cada decisión del sistema es una oportunidad de aprendizaje. Perfiles de alta demanda y un centro referente en sostenibilidad, innovación y educación.</div>
+  </div>
+</section>
+
+<!-- 5 · EL CENTRO EN 3D (VÍDEO EDIFICIO) -->
+<section class="slide std" data-k="EL CENTRO EN 3D · <b>EDGAR</b>" data-notas="Recorrido 3D del IES Simarro (≈25 s). Cada aula sensorizada es una zona del edificio: verde = bien, rojo = atención. A las 11:00 el recreo vacía las aulas.
+Si hay tiempo o preguntas: botón «Explorar en 3D» (interactivo; Esc para volver).
+Aclarar: prototipo con datos simulados con las variables de CENTINELA+; volúmenes aproximados.">
+  <h2>El centro en 3D: un edificio que se mide</h2>
+  <div class="body">
+    <div class="vid-wrap fade d1">
+      <video id="v-edificio" poster="media/poster_edificio.jpg" muted playsinline preload="auto"><source src="media/centro3d_edificio.mp4" type="video/mp4"><source src="media/centro3d_edificio.webm" type="video/webm"></video>
+      <span class="chip">IES Dr. Lluís Simarro · vista general</span>
+    </div>
+    <div class="vid-bar">
+      <button class="btn" data-vid="v-edificio">⏯ Reproducir / pausar</button>
+      <button class="btn sec" data-visor="3d/edificio.html">Explorar en 3D (interactivo)</button>
+      <span class="aviso">Prototipo · datos simulados con las variables de CENTINELA+</span>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · INSTALACIÓN -->
+<section class="slide std" data-k="INSTALACIÓN · <b>EDGAR</b>" data-notas="Qué hay en cada aula: multisensor, actuadores y pasarela por planta. Botón «Dispositivos en 3D» para mostrarlos sobre el aula.">
+  <h2>Instalación CENTINELA: qué se ha montado</h2>
+  <div class="body">
+    <div class="grid2" style="grid-template-columns:1fr 1.05fr;gap:30px">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <p class="fade d1" style="font-size:15px;font-weight:700;letter-spacing:.12em;color:var(--naranja)">POR AULA</p>
+        <div class="fila fade d1"><span class="ico"><img src="media/i_multi.png" alt=""></span><p style="font-size:19px"><b>Multisensor:</b> ocupación, CO₂, temperatura, humedad, ruido y luminosidad, en continuo. <b>Medición eléctrica</b> de cada aula.</p></div>
+        <div class="fila fade d2"><span class="ico nar"><img src="media/i_act.png" alt=""></span><p style="font-size:19px"><b>Actuadores</b> sobre iluminación y climatización.</p></div>
+        <div class="fila fade d3"><span class="ico azu"><img src="media/i_energia.png" alt=""></span><p style="font-size:19px"><b>Pasarela de comunicación:</b> alimentación por planta y <i>gateway</i> de integración, con publicación de datos a la red.</p></div>
+        <div class="fade d4" style="margin-top:4px"><button class="btn sec" data-visor="3d/aula-dispositivos.html">Ver los dispositivos del aula en 3D</button></div>
+      </div>
+      <div class="disp fade d2">
+        <figure><img src="media/d_multisensor.jpg" alt=""><figcaption>Multisensor</figcaption></figure>
+        <figure><img src="media/d_bmsw.jpg" alt=""><figcaption>Actuador 4×16 A</figcaption></figure>
+        <figure><img src="media/d_valvula.jpg" alt=""><figcaption>Electroválvula</figcaption></figure>
+        <figure><img src="media/d_mh201.jpg" alt=""><figcaption>Pasarela MH201</figcaption></figure>
+        <figure><img src="media/d_hs.jpg" alt=""><figcaption>Servidor MyHome</figcaption></figure>
+        <figure><img src="media/d_e56.jpg" alt=""><figcaption>Fuente E56</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · DENTRO DEL AULA (VÍDEO AULA) -->
+<section class="slide std" data-k="EL AULA POR DENTRO · <b>EDGAR</b>" data-notas="Entramos en el aula P2S08 (≈20 s): el aire se renueva, se ven el sensor, el controlador y el medidor. Mensaje: lo que mide el aula se convierte en datos para el alumnado.
+Opcional: botón «Aula en 3D (interactivo)».">
+  <h2>Dentro del aula: del sensor al dato</h2>
+  <div class="body">
+    <div class="vid-wrap fade d1">
+      <video id="v-aula" poster="media/poster_aula.jpg" muted playsinline preload="auto"><source src="media/centro3d_aula.mp4" type="video/mp4"><source src="media/centro3d_aula.webm" type="video/webm"></video>
+      <span class="chip">Aula P2S08 · interior</span>
+    </div>
+    <div class="vid-bar">
+      <button class="btn" data-vid="v-aula">⏯ Reproducir / pausar</button>
+      <button class="btn sec" data-visor="3d/aula-viva.html">Aula en 3D (interactivo)</button>
+      <span class="aviso">Prototipo · datos simulados con las variables de CENTINELA+</span>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · PATRÓN -->
+<section class="slide std" data-k="INSTALACIÓN · <b>EDGAR</b>" data-notas="El patrón por aula es el mismo: ampliar es replicar. Control local: si cae la parte digital, el aula sigue funcionando.">
+  <h2>Un patrón que se repite</h2>
+  <div class="body">
+    <div class="grid2">
+      <div class="card fade d1"><div class="fila"><span class="ico"><img src="media/i_patron.png" alt=""></span><h3>Patrón replicable</h3></div><p class="muted" style="font-size:19px;margin-top:10px">Cada aula sigue el mismo patrón: ampliar es replicar, no rediseñar.</p></div>
+      <div class="card fade d2"><div class="fila"><span class="ico nar"><img src="media/i_robusto.png" alt=""></span><h3>Robusto</h3></div><p class="muted" style="font-size:19px;margin-top:10px">Sigue funcionando aunque caiga la parte digital (control local).</p></div>
+    </div>
+    <div class="grid2 fade d3" style="grid-template-columns:300px 1fr;margin-top:22px;flex:1;min-height:0">
+      <div class="card dark" style="display:flex;flex-direction:column;justify-content:center;text-align:center">
+        <div class="big">34</div><p style="font-size:18px;margin-top:8px">aulas: alcance final planificado (≈ ½ del edificio)</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;min-height:0">
+        <img src="media/foto_cuadro.jpg" alt="Cuadro eléctrico del aula" style="width:100%;height:100%;object-fit:cover;border-radius:12px">
+        <img src="media/foto_termostato.jpg" alt="Termostato y botoneras del aula" style="width:100%;height:100%;object-fit:cover;border-radius:12px">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · EDIFICIO CONECTADO -->
+<section class="slide std" data-k="INSTALACIÓN · <b>EDGAR</b>" data-notas="Cuatro líneas de bus, cada una con su pasarela MH201 + F460 y su fuente E56.">
+  <h2>Edificio conectado</h2>
+  <div class="body" style="flex-direction:row;gap:26px">
+    <div style="width:300px;display:flex;flex-direction:column;gap:16px;justify-content:center">
+      <div class="card soft fade d1 fila"><img src="media/g_mh201.png" alt="" style="width:48px"><p style="font-size:18px"><b>MH201 + F460</b><br><span class="muted">pasarela y gestor por línea</span></p></div>
+      <div class="card soft fade d2 fila"><img src="media/g_e56.png" alt="" style="width:48px"><p style="font-size:18px"><b>E56</b><br><span class="muted">alimentación del bus</span></p></div>
+      <p class="fade d3 muted" style="font-size:18px">4 líneas, 3 plantas: cada línea da servicio a un grupo de aulas y publica sus datos a la red.</p>
+    </div>
+    <div class="fade d2" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:0">
+      <img src="media/edificio_conectado.png" alt="Edificio con las líneas de bus" style="max-width:100%;max-height:100%">
+    </div>
+  </div>
+</section>
+
+<!-- 12 · PLATAFORMA -->
+<section class="slide std" data-k="PLATAFORMA WEB · <b>EDGAR</b>" data-notas="Donde el centro vive el dato: paneles por aula, alarmas y automatizaciones registradas.
+Fin de la 1.ª parte: paso a JoseRa (la traza del dato).">
+  <h2>Plataforma web CENTINELA</h2>
+  <div class="body">
+    <p class="fade d1 muted" style="font-size:19px;margin-bottom:16px">Donde el centro vive el dato día a día: <b style="color:var(--teal)">captia-connect / captia.ai</b>.</p>
+    <div class="grid2" style="grid-template-columns:360px 1fr;flex:1;min-height:0">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="card fade d2 fila"><span class="ico sm"><img src="media/i_paneles.png" alt=""></span><div><h3 style="font-size:19px">Paneles en tiempo real</h3><p class="muted" style="font-size:16px">por aula: confort, calidad de aire, consumo.</p></div></div>
+        <div class="card fade d3 fila"><span class="ico sm nar"><img src="media/i_alarma.png" alt=""></span><div><h3 style="font-size:19px">Alarmas</h3><p class="muted" style="font-size:16px">ante desviaciones de confort o energía.</p></div></div>
+        <div class="card fade d4 fila"><span class="ico sm azu"><img src="media/i_act.png" alt=""></span><div><h3 style="font-size:19px">Automatizaciones y consignas</h3><p class="muted" style="font-size:16px">sobre los actuadores, de forma controlada y registrada.</p></div></div>
+      </div>
+      <div class="fade d2" style="position:relative;min-height:0">
+        <img src="media/plataforma1.png" alt="Plataforma" style="position:absolute;left:0;top:0;width:82%;border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.18)">
+        <img src="media/plataforma2.png" alt="SCADA" style="position:absolute;right:0;bottom:0;width:72%;border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.22)">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · TRAZA DEL DATO -->
+<section class="slide std" data-k="ARQUITECTURA · 1/2 · <b>JoseRa</b>" data-notas="Recorrido del dato en cinco pasos estándar: por eso es reproducible en cualquier centro.">
+  <h2>La traza del dato: del aula a la pantalla</h2>
+  <div class="body">
+    <div class="mid"><div class="traza" style="margin-top:0">
+      <div class="paso fade d1"><div class="n">1</div><div class="ico"><img src="media/i_sensor.png" alt=""></div><b>Sensor del aula</b><span>mide CO₂, Tª…</span></div>
+      <div class="flecha fade d1">›</div>
+      <div class="paso fade d2"><div class="n">2</div><div class="ico nar"><img src="media/i_mqtt.png" alt=""></div><b>MQTT</b><span>envía cada medida</span></div>
+      <div class="flecha fade d2">›</div>
+      <div class="paso fade d3"><div class="n">3</div><div class="ico azu"><img src="media/i_telegraf.png" alt=""></div><b>Telegraf</b><span>recoge y captura</span></div>
+      <div class="flecha fade d3">›</div>
+      <div class="paso fade d4"><div class="n">4</div><div class="ico"><img src="media/i_db.png" alt=""></div><b>InfluxDB</b><span>histórico de datos</span></div>
+      <div class="flecha fade d4">›</div>
+      <div class="paso fade d5"><div class="n">5</div><div class="ico nar"><img src="media/i_plat.png" alt=""></div><b>Plataforma</b><span>captia.ai / Grafana</span></div>
+    </div></div>
+    <div class="banda fade d6">Una cadena estándar y ordenada y, precisamente por estar estandarizada, reproducible en cualquier centro.</div>
+  </div>
+</section>
+
+<!-- 11 · DOS MUNDOS -->
+<section class="slide std" data-k="ARQUITECTURA · 2/2 · <b>JoseRa</b>" data-notas="Dos mundos separados por un canal controlado: solo los modelos aprobados influyen en la operación del centro.">
+  <h2>Dos mundos conectados</h2>
+  <div class="body" style="flex-direction:row;gap:24px">
+    <div style="width:330px;display:flex;flex-direction:column;gap:10px;justify-content:center">
+      <div class="card fade d1"><div class="fila"><span class="ico sm"><img src="media/i_edificio.png" alt=""></span><h3>Mundo del edificio</h3></div><p class="muted" style="font-size:17px;margin-top:6px">Sensores → datos → plataforma de operación del centro.</p></div>
+      <div class="fade d2" style="text-align:center"><span class="ico sm nar" style="margin:0 auto"><img src="media/i_canal.png" alt="" style="transform:rotate(90deg)"></span><p class="muted" style="font-size:14px">canal controlado</p></div>
+      <div class="card fade d3"><div class="fila"><span class="ico sm azu"><img src="media/i_edu.png" alt=""></span><h3>Mundo educativo</h3></div><p class="muted" style="font-size:17px;margin-top:6px">El alumnado trabaja con esos datos para entrenar modelos.</p></div>
+    </div>
+    <div class="fade d2" style="flex:1;display:flex;flex-direction:column;min-height:0">
+      <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:var(--teal-ll);border-radius:14px;padding:10px"><img src="media/arquitectura.png" alt="Arquitectura de extremo a extremo" style="max-width:100%;max-height:100%"></div>
+      <div class="banda" style="margin-top:12px;font-size:17px">Solo los modelos aprobados influyen en la operación → experimentar con responsabilidad real, sin riesgo para el centro.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · RETO DEL DATO -->
+<section class="slide std" data-k="EL RETO DEL DATO · <b>JoseRa</b>" data-notas="Los modelos necesitan historia; los sensores acaban de llegar. ¿Cómo empezar el primer día?">
+  <h2>El reto del dato: el punto de partida</h2>
+  <div class="body" style="align-items:center;justify-content:center">
+    <span class="ico nar fade d1" style="width:86px;height:86px;margin-top:10px"><img src="media/i_reloj.png" alt="" style="width:44px;height:44px"></span>
+    <div class="grid2" style="width:100%;margin-top:30px">
+      <div class="card soft fade d2 fila" style="padding:26px"><span class="ico"><img src="media/i_sens2.png" alt=""></span><p style="font-size:22px"><b>Los sensores acaban de instalarse</b></p></div>
+      <div class="card soft fade d3 fila" style="padding:26px"><span class="ico azu"><img src="media/i_hist.png" alt=""></span><p style="font-size:22px"><b>Los modelos necesitan meses de historia para aprender</b></p></div>
+    </div>
+    <p class="fade d4" style="font-size:26px;margin-top:40px;text-align:center">¿Cómo trabaja el alumnado desde el primer día?<br><span style="color:var(--teal)">Con dos vías complementarias y equivalentes.</span></p>
+  </div>
+</section>
+
+<!-- 14 · DOS VÍAS -->
+<section class="slide std" data-k="EL RETO DEL DATO · <b>JoseRa</b>" data-notas="Vía A, datasets públicos; vía B, generador sintético de CAPTIA (público en GitHub).">
+  <h2>Dos vías complementarias</h2>
+  <div class="body">
+    <div class="mid"><div class="grid2">
+      <div class="card fade d1" style="padding:28px"><div class="fila"><span class="ico"><img src="media/i_dataset.png" alt=""></span><h3>Vía A · Datasets públicos</h3></div><p class="muted" style="font-size:20px;margin-top:14px">Conjuntos de datos reales de otros edificios y aulas, con variables parecidas a las de CENTINELA. Permiten entrenar y validar modelos ya.</p></div>
+      <div class="card fade d2" style="display:flex;gap:16px;padding:28px"><div><div class="fila"><span class="ico nar"><img src="media/i_sintetico.png" alt=""></span><h3>Vía B · Generador sintético</h3></div><p class="muted" style="font-size:20px;margin-top:14px">Imita el funcionamiento real del edificio y reproduce el mismo recorrido del dato. Repositorio público en GitHub:<br><a href="https://github.com/captia-technology/captia-synthetic-data-bms" style="font-size:15px">github.com/captia-technology/captia-synthetic-data-bms</a></p></div>
+        <img class="qr" src="media/qr_sintetico.png" alt="QR del repositorio" style="width:150px;height:150px;align-self:center"></div>
+    </div></div>
+    <div class="banda fade d3">Las dos permiten arrancar sin esperar, y lo construido sirve luego con los datos reales del edificio.</div>
+  </div>
+</section>
+
+<!-- 15 · CASOS DE USO -->
+<section class="slide std" data-k="KIT REPLICABLE · 1/3 · <b>JoseRa</b>" data-notas="Seis casos de uso que el alumnado puede abordar por cualquiera de las dos vías.">
+  <h2>Casos de uso con tu alumnado</h2>
+  <div class="body">
+    <div class="mid"><div class="grid3" style="gap:20px">
+      <div class="card caso fade d1"><span class="ico nar"><img src="media/i_energia.png" alt=""></span><div><b>Predicción de consumo</b><span>eléctrico a 24 h</span></div></div>
+      <div class="card caso fade d1"><span class="ico"><img src="media/i_multi.png" alt=""></span><div><b>Calidad de aire</b><span>confort y ocupación</span></div></div>
+      <div class="card caso fade d2"><span class="ico azu"><img src="media/i_anom.png" alt=""></span><div><b>Anomalías</b><span>en climatización</span></div></div>
+      <div class="card caso fade d2"><span class="ico azu"><img src="media/i_meteo.png" alt=""></span><div><b>Meteorología</b><span>y generación solar</span></div></div>
+      <div class="card caso fade d3"><span class="ico"><img src="media/i_chat.png" alt=""></span><div><b>Asistente conversacional</b><span>del edificio</span></div></div>
+      <div class="card caso fade d3"><span class="ico nar"><img src="media/i_avanz.png" alt=""></span><div><b>Avanzado</b><span>soporte, gran escala, visión</span></div></div>
+    </div></div>
+    <div class="banda fade d4">Todos abordables por cualquiera de las dos vías y diseñados para reutilizarse con los datos reales.</div>
+  </div>
+</section>
+
+<!-- 16 · VÍDEOS ALUMNADO -->
+<section class="slide std" data-k="KIT REPLICABLE · 2/3 · <b>JoseRa</b>" data-notas="Cada equipo defiende su proyecto con un vídeo divulgativo. QR a la lista de reproducción.">
+  <h2>Los vídeos del alumnado</h2>
+  <div class="body" style="justify-content:center">
+    <div class="fila fade d1"><span class="ico" style="background:#e02b2b;width:70px;height:70px"><img src="media/i_yt.png" alt="" style="width:36px;height:36px"></span><p style="font-size:24px">Cada equipo defiende su proyecto con un <b>vídeo divulgativo</b> para público no técnico.</p></div>
+    <div class="grid2 fade d2" style="grid-template-columns:1fr 240px;margin-top:30px;align-items:center">
+      <div class="card soft" style="padding:26px"><h3>Lista de reproducción completa</h3><p class="muted" style="font-size:18px">Proyectos presentados por el alumnado del curso 2025-2026:</p><p style="font-size:16px;margin-top:8px;word-break:break-all"><a href="https://www.youtube.com/playlist?list=PLBpxYI9K1yOJ6ReU5TXAq5S0gi65KkYMo">youtube.com/playlist?list=PLBpxYI9K1yOJ6ReU5TXAq5S0gi65KkYMo</a></p></div>
+      <div style="text-align:center"><img class="qr" src="media/qr_playlist.png" alt="QR a la lista de YouTube" style="width:210px;height:210px"><p class="muted" style="font-size:14px">QR a la lista de YouTube</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 · LLÉVATELO -->
+<section class="slide std" data-k="KIT REPLICABLE · 3/3 · <b>JoseRa</b>" data-notas="Todo lo necesario para replicarlo, en un único enlace.">
+  <h2>Llévatelo a tu centro</h2>
+  <div class="body">
+    <div class="mid"><div class="grid2" style="gap:20px">
+      <div class="card caso fade d1"><span class="ico"><img src="media/i_doc.png" alt=""></span><div><b>Enunciados del proyecto</b><span>y guías para el alumnado</span></div></div>
+      <div class="card caso fade d1"><span class="ico nar"><img src="media/i_arq.png" alt=""></span><div><b>Arquitectura de referencia</b><span>y guía de organización de datos</span></div></div>
+      <div class="card caso fade d2"><span class="ico azu"><img src="media/i_oss.png" alt=""></span><div><b>Stack 100 % open source</b><span>mismas herramientas, sin licencias</span></div></div>
+      <div class="card caso fade d2"><span class="ico"><img src="media/i_sintetico.png" alt=""></span><div><b>Generador sintético</b><span>como punto de partida</span></div></div>
+    </div></div>
+    <div class="fade d3" style="display:flex;align-items:center;gap:24px">
+      <div class="banda" style="flex:1;margin:0">Todo en un único enlace: Kit de reutilización CENTINELA en GitHub</div>
+      <div style="text-align:center"><img class="qr" src="media/qr_kit.png" alt="QR al kit de reutilización"><p class="muted" style="font-size:13px">Kit de reutilización</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- V2a · CENTINELA 2.0 -->
+<section class="slide std" data-k="CENTINELA 2.0 · 1/2 · <b>JoseRa</b>" data-notas="Lo que viene el curso que viene: CENTINELA 2.0, propuesta en preparación. Siete líneas de trabajo; destacar el asesoramiento energético externo (una empresa especializada hace el diagnóstico y después ese conocimiento se convierte en formación para el alumnado) y el aula prototipo con iluminación de temperatura de color regulable.">
+  <h2>CENTINELA 2.0: lo que viene</h2>
+  <div class="body">
+    <p class="fade d1 muted" style="font-size:19px;margin-bottom:14px">El instituto que se mide, se protege y aprende · <b style="color:var(--teal)">curso 2026-27</b> · propuesta en preparación</p>
+    <div class="mid"><div class="grid3" style="gap:16px">
+      <div class="card fade d1" style="padding:20px 20px"><div class="fila"><span class="ico sm"><img src="media/i_sensor.png" alt=""></span><h3 style="font-size:21px">Monitorización inalámbrica</h3></div><p class="muted" style="font-size:18px;margin-top:10px">Consumo de las aulas actuales y de los espacios singulares: cafetería, cocina, gimnasio…</p></div>
+      <div class="card fade d2" style="padding:20px 20px"><div class="fila"><span class="ico sm azu"><img src="media/i_edu.png" alt=""></span><h3 style="font-size:21px">Aula prototipo y formativa</h3></div><p class="muted" style="font-size:18px;margin-top:10px">Ambiente, ocupación e iluminación con temperatura de color regulable (DALI-2) para favorecer la concentración.</p></div>
+      <div class="card fade d3" style="padding:20px 20px"><div class="fila"><span class="ico sm nar"><img src="media/i_meteo.png" alt=""></span><h3 style="font-size:21px">Energía y clima</h3></div><p class="muted" style="font-size:18px;margin-top:10px">Producción fotovoltaica y estación meteorológica del centro, integradas en la plataforma.</p></div>
+      <div class="card dark fade d2" style="padding:20px 20px"><div class="fila"><span class="ico sm nar"><img src="media/i_colab.png" alt=""></span><h3 style="font-size:21px">Asesoramiento energético</h3></div><p style="font-size:18px;margin-top:10px">Diagnóstico de una empresa externa especializada… que después se convierte en formación para el alumnado.</p></div>
+      <div class="card fade d3" style="padding:20px 20px"><div class="fila"><span class="ico sm"><img src="media/i_doc.png" alt=""></span><h3 style="font-size:21px">Facturación con IA</h3></div><p class="muted" style="font-size:18px;margin-top:10px">Un módulo que analiza las facturas energéticas y las cruza con el consumo medido.</p></div>
+      <div class="card fade d4" style="padding:20px 20px"><div class="fila"><span class="ico sm azu"><img src="media/i_mqtt.png" alt=""></span><h3 style="font-size:21px">Dispositivos MQTT abiertos</h3></div><p class="muted" style="font-size:18px;margin-top:10px">Conectar dispositivos propios a la plataforma para formación e investigación: leer, analizar, hacer estadística.</p></div>
+    </div></div>
+    <div class="banda fade d5">Y transferencia: el modelo de ampliación, compartido con los centros de la línea CENTINELA.</div>
+  </div>
+</section>
+
+<!-- V2b · HOJA DE RUTA 2.0 -->
+<section class="slide std" data-k="CENTINELA 2.0 · 2/2 · <b>JoseRa</b>" data-notas="Hoja de ruta prevista: seis meses, de enero a junio, en tres fases. Es la planificación de la propuesta; puede ajustarse.">
+  <h2>CENTINELA 2.0: hoja de ruta</h2>
+  <div class="body">
+    <div class="fade d1" style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:10px">
+      <div style="grid-column:1/3;background:var(--teal);color:#fff;border-radius:8px;padding:8px 12px;font-weight:700;font-size:16px">Enero · Febrero</div>
+      <div style="grid-column:3/5;background:var(--naranja);color:#2b1e00;border-radius:8px;padding:8px 12px;font-weight:700;font-size:16px">Marzo · Abril</div>
+      <div style="grid-column:5/7;background:var(--azul);color:#06324a;border-radius:8px;padding:8px 12px;font-weight:700;font-size:16px">Mayo · Junio</div>
+    </div>
+    <div class="mid" style="justify-content:flex-start;padding-top:8px"><div class="grid3" style="gap:16px">
+      <div class="card fade d2" style="border-top:5px solid var(--teal)"><h3 style="font-size:23px">Fase 1 · Infraestructura y energía</h3><ul style="margin:8px 0 0 20px"><li style="font-size:20px;line-height:1.45;margin-bottom:4px">Red inalámbrica común y primeros medidores</li><li style="font-size:20px;line-height:1.45;margin-bottom:4px">Fotovoltaica + estación meteorológica</li><li style="font-size:20px;line-height:1.45;margin-bottom:4px">Asesoramiento energético externo</li><li style="font-size:20px;line-height:1.45;margin-bottom:4px">Módulo de facturación con IA</li></ul></div>
+      <div class="card fade d3" style="border-top:5px solid var(--naranja)"><h3 style="font-size:23px">Fase 2 · Sensorización por lotes</h3><ul style="margin:8px 0 0 20px"><li style="font-size:20px;line-height:1.45;margin-bottom:4px">Medidores en los espacios singulares</li><li style="font-size:20px;line-height:1.45;margin-bottom:4px">Aula prototipo y formativa con iluminación DALI-2</li></ul></div>
+      <div class="card fade d4" style="border-top:5px solid var(--azul)"><h3 style="font-size:23px">Fase 3 · Explotación y transferencia</h3><ul style="margin:8px 0 0 20px"><li style="font-size:20px;line-height:1.45;margin-bottom:4px">Funcionalidad MQTT formativa</li><li style="font-size:20px;line-height:1.45;margin-bottom:4px">Proyectos del alumnado con los nuevos datos</li><li style="font-size:20px;line-height:1.45;margin-bottom:4px">Formación a partir del asesoramiento energético</li><li style="font-size:20px;line-height:1.45;margin-bottom:4px">Transferencia y memoria de resultados</li></ul></div>
+    </div></div>
+    <div class="banda nar fade d5" style="margin-top:14px">El mismo enfoque: el edificio real como laboratorio, ahora con más datos, más energía y más alumnado investigando.</div>
+  </div>
+</section>
+
+<!-- 18 · CIERRE -->
+<section class="slide std" data-k="CIERRE · <b>JoseRa</b>" data-notas="Cierre: objetivo del −15 % y llamada a colaborar.">
+  <h2>Cierre y colaboración</h2>
+  <div class="body" style="flex-direction:row;gap:40px;align-items:center">
+    <div class="card dark fade d1" style="width:400px;height:300px;display:flex;flex-direction:column;justify-content:center;text-align:center">
+      <div class="big">−15 %</div><p style="font-size:20px;margin-top:12px">reducción de consumo en aulas piloto</p><p style="font-size:15px;margin-top:6px;color:#bfe9e9;font-style:italic">objetivo del proyecto</p>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:26px">
+      <div class="fila fade d2"><span class="ico"><img src="media/i_red.png" alt=""></span><p style="font-size:24px">Un proyecto en marcha y una red que crece.</p></div>
+      <div class="fila fade d3"><span class="ico nar"><img src="media/i_colab.png" alt=""></span><p style="font-size:24px">¿Quieres replicarlo o colaborar en innovación futura? <b style="color:var(--teal)">Hablemos.</b></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 · GRACIAS (layout de cierre ICEAI) -->
+<section class="slide gracias" data-notas="Gracias. Turno de preguntas.">
+  <div class="caja"></div><div class="banda-v"></div>
+  <div class="txt">
+    <h1 class="fade d1">Thank you / Gracias / Gràcies!</h1>
+    <p class="fade d2"><b>CENTINELA+</b> · IES Dr. Lluís Simarro · Xàtiva</p>
+    <p class="contacto fade d3">Edgar Carbonell · José Ramón Cebolla</p>
+  </div>
+  <img class="logo-c" src="media/iceai_logo.jpg" alt="ICEAI">
+  <img class="logo-ies" src="media/logo_simarro.png" alt="IES Dr. Lluís Simarro">
+</section>
+
+</div></div>
+<div id="visor"><button class="cerrar" id="cerrarVisor">✕ Volver a la presentación (Esc)</button><iframe id="visorFrame" title="Modelo 3D interactivo" allow="fullscreen"></iframe></div>
+<div id="notas"></div>
+<div id="prog"></div>
+<div id="hud"></div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var deck=document.getElementById('deck'), i=0, total=slides.length;
+  slides.forEach(function(s,k){
+    if(s.classList.contains('std')){
+      var lg=document.createElement('img'); lg.className='logo-ice'; lg.src='media/iceai_small.png'; lg.alt='ICEAI'; s.appendChild(lg);
+      if(s.dataset.k){var kk=document.createElement('div'); kk.className='kicker'; kk.innerHTML=s.dataset.k; s.appendChild(kk);}
+      var f=document.createElement('div'); f.className='pie';
+      f.innerHTML='<span class="izq"><img src="media/logo_simarro.png" alt=""><span>CENTINELA+ · IES Dr. Lluís Simarro · ICEAI 2026</span></span><span class="num">'+(k+1)+'</span>';
+      s.appendChild(f);
+    }
+  });
+  function escala(){var e=Math.min(innerWidth/1280,innerHeight/720);deck.style.transform='scale('+e+')';}
+  addEventListener('resize',escala); escala();
+
+  function videos(s,play){
+    s.querySelectorAll('video').forEach(function(v){
+      if(play){try{v.currentTime=0;}catch(e){} var p=v.play(); if(p&&p.catch)p.catch(function(){});}
+      else v.pause();
+    });
+  }
+  function ir(n){
+    if(n<0||n>=total)return;
+    videos(slides[i],false);
+    slides[i].classList.remove('active'); i=n; slides[i].classList.add('active');
+    videos(slides[i],true);
+    document.getElementById('prog').style.width=((i+1)/total*100)+'%';
+    document.getElementById('hud').textContent=(i+1)+' / '+total+' · ← → navegar · N notas · F pantalla completa · V vídeo';
+    document.getElementById('notas').textContent=slides[i].dataset.notas||'';
+    history.replaceState(null,'','#'+(i+1));
+  }
+  // Visor 3D interactivo
+  var visor=document.getElementById('visor'), frame=document.getElementById('visorFrame');
+  function abrir(url){videos(slides[i],false); frame.src=url; visor.classList.add('on');}
+  function cerrar(){visor.classList.remove('on'); frame.src='about:blank'; window.focus();}
+  document.getElementById('cerrarVisor').onclick=cerrar;
+  document.querySelectorAll('[data-visor]').forEach(function(b){b.onclick=function(e){e.stopPropagation();abrir(b.dataset.visor);};});
+  document.querySelectorAll('[data-vid]').forEach(function(b){b.onclick=function(e){e.stopPropagation();var v=document.getElementById(b.dataset.vid);if(v.paused)v.play();else v.pause();};});
+
+  addEventListener('keydown',function(e){
+    if(visor.classList.contains('on')){ if(e.key==='Escape'){e.preventDefault();cerrar();} return; }
+    if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>=0){e.preventDefault();ir(i+1);}
+    else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>=0){e.preventDefault();ir(i-1);}
+    else if(e.key==='n'||e.key==='N'){document.getElementById('notas').classList.toggle('on');}
+    else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
+    else if(e.key==='v'||e.key==='V'){var v=slides[i].querySelector('video');if(v){if(v.paused)v.play();else v.pause();}}
+    else if(e.key==='Home')ir(0); else if(e.key==='End')ir(total-1);
+  });
+  // Por si el foco se queda dentro del iframe al cerrar
+  addEventListener('message',function(e){if(e.data==='cerrar-visor')cerrar();});
+  var x0=null;
+  addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  addEventListener('touchend',function(e){if(x0===null||visor.classList.contains('on'))return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)ir(i+(d<0?1:-1));x0=null;});
+
+  var h=parseInt(location.hash.slice(1)); slides[0].classList.remove('active');
+  i=0; ir(isNaN(h)?0:Math.min(Math.max(h-1,0),total-1));
+})();
+</script>
+</body>
+</html>
